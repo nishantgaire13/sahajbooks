@@ -1,0 +1,93 @@
+[
+  {
+    "route": "/",
+    "title": "SahajBooks",
+    "desc": "UK payroll, bookkeeping, VAT and corporation tax handled remotely by an ACCA qualified team based in Kathmandu.",
+    "chars": 10472,
+    "status": 200
+  },
+  {
+    "route": "/about",
+    "title": "About | SahajBooks",
+    "desc": "Meet the ACCA qualified team behind SahajBooks — UK accounting handled remotely from Kathmandu.",
+    "chars": 3210,
+    "status": 200
+  },
+  {
+    "route": "/pricing",
+    "title": "Pricing | SahajBooks",
+    "desc": "Transparent, fixed-fee pricing for UK payroll, VAT, bookkeeping and corporation tax. No surprises.",
+    "chars": 3214,
+    "status": 200
+  },
+  {
+    "route": "/contact",
+    "title": "Contact | SahajBooks",
+    "desc": "Get in touch with SahajBooks. Free 15-minute consultation with an ACCA qualified accountant.",
+    "chars": 1567,
+    "status": 200
+  },
+  {
+    "route": "/privacy",
+    "title": "Privacy Policy | SahajBooks",
+    "desc": "UK payroll, bookkeeping, VAT and corporation tax handled remotely by an ACCA qualified team based in Kathmandu.",
+    "chars": 1480,
+    "status": 200
+  },
+  {
+    "route": "/terms",
+    "title": "Terms of Service | SahajBooks",
+    "desc": "UK payroll, bookkeeping, VAT and corporation tax handled remotely by an ACCA qualified team based in Kathmandu.",
+    "chars": 1489,
+    "status": 200
+  },
+  {
+    "route": "/services/payroll-rti",
+    "title": "Payroll &amp; RTI Filing | SahajBooks",
+    "desc": "SahajBooks handles Payroll &amp; RTI Filing for UK businesses — ACCA qualified, fixed-fee, remote delivery.",
+    "chars": 2314,
+    "status": 200
+  },
+  {
+    "route": "/services/bookkeeping-vat",
+    "title": "Bookkeeping &amp; VAT Returns | SahajBooks",
+    "desc": "SahajBooks handles Bookkeeping &amp; VAT Returns for UK businesses — ACCA qualified, fixed-fee, remote delivery.",
+    "chars": 2376,
+    "status": 200
+  },
+  {
+    "route": "/services/corporation-tax",
+    "title": "Corporation Tax CT600 | SahajBooks",
+    "desc": "SahajBooks handles Corporation Tax CT600 for UK businesses — ACCA qualified, fixed-fee, remote delivery.",
+    "chars": 1859,
+    "status": 200
+  },
+  {
+    "route": "/services/year-end-accounts",
+    "title": "Year-End Accounts | SahajBooks",
+    "desc": "SahajBooks handles Year-End Accounts for UK businesses — ACCA qualified, fixed-fee, remote delivery.",
+    "chars": 2363,
+    "status": 200
+  },
+  {
+    "route": "/services/self-assessment",
+    "title": "Self Assessment | SahajBooks",
+    "desc": "SahajBooks handles Self Assessment for UK businesses — ACCA qualified, fixed-fee, remote delivery.",
+    "chars": 2515,
+    "status": 200
+  },
+  {
+    "route": "/services/cis-scheme",
+    "title": "CIS Construction Scheme | SahajBooks",
+    "desc": "SahajBooks handles CIS Construction Scheme for UK businesses — ACCA qualified, fixed-fee, remote delivery.",
+    "chars": 1969,
+    "status": 200
+  },
+  {
+    "route": "/services/management-accounts",
+    "title": "Management Accounts | SahajBooks",
+    "desc": "SahajBooks handles Management Accounts for UK businesses — ACCA qualified, fixed-fee, remote delivery.",
+    "chars": 1887,
+    "status": 200
+  }
+]

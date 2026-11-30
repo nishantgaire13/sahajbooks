@@ -1,0 +1,581 @@
+{
+  "page": {
+    "w": 1440,
+    "h": 900,
+    "scrollHeight": 10205
+  },
+  "topLevel": [
+    {
+      "tag": "DIV",
+      "cls": "",
+      "y": 0,
+      "h": 10205,
+      "w": 1440
+    }
+  ],
+  "sections": [
+    {
+      "i": 0,
+      "id": null,
+      "cls": "jsx-d1dcb69e238f30d6 hero-experiment stage-hero",
+      "bg": "rgb(255, 255, 255)",
+      "pad": "123.2px 0px 112px",
+      "y": 56,
+      "h": 900,
+      "w": 1440,
+      "heading": "Security Infrastructurefor Developers and Agents"
+    },
+    {
+      "i": 1,
+      "id": "v2-vault-section",
+      "cls": "v2-vault-section relative w-full",
+      "bg": "rgb(17, 17, 17)",
+      "pad": "0px",
+      "y": 2420,
+      "h": 1071,
+      "w": 1440,
+      "heading": "Agents shouldn't see your secrets.Give agents access without"
+    },
+    {
+      "i": 2,
+      "id": null,
+      "cls": "relative w-full overflow-hidden bg-v2-bg",
+      "bg": "rgb(255, 255, 255)",
+      "pad": "0px",
+      "y": 9177,
+      "h": 496,
+      "w": 1440,
+      "heading": "Starting with Infisical is simple, fast, and free."
+    }
+  ],
+  "h1": {
+    "tag": "h1",
+    "text": "Security Infrastructurefor Developers and Agents",
+    "font": "alliance",
+    "size": "47.52px",
+    "weight": "500",
+    "lh": "52.272px",
+    "ls": "-1.4256px",
+    "color": "rgb(0, 0, 0)",
+    "margin": "0px"
+  },
+  "h2s": [
+    {
+      "tag": "h2",
+      "text": "Meet the all-in-one identity security stack for developers and AI agen",
+      "font": "alliance",
+      "size": "36px",
+      "weight": "500",
+      "lh": "39.6px",
+      "ls": "-0.72px",
+      "color": "rgb(0, 0, 0)",
+      "margin": "0px"
+    },
+    {
+      "tag": "h2",
+      "text": "Agents shouldn't see your secrets.Give agents access without handing t",
+      "font": "alliance",
+      "size": "36px",
+      "weight": "500",
+      "lh": "39.6px",
+      "ls": "-0.72px",
+      "color": "rgb(0, 0, 0)",
+      "margin": "0px"
+    },
+    {
+      "tag": "h2",
+      "text": "Everyone has secrets.We secure 10 billion every day.",
+      "font": "alliance",
+      "size": "36px",
+      "weight": "500",
+      "lh": "39.6px",
+      "ls": "-0.72px",
+      "color": "rgb(0, 0, 0)",
+      "margin": "0px"
+    },
+    {
+      "tag": "h2",
+      "text": "Infisical customers are happy customers.",
+      "font": "alliance",
+      "size": "36px",
+      "weight": "500",
+      "lh": "39.6px",
+      "ls": "-0.72px",
+      "color": "rgb(0, 0, 0)",
+      "margin": "0px"
+    },
+    {
+      "tag": "h2",
+      "text": "The only security tool loved by developers.",
+      "font": "alliance",
+      "size": "36px",
+      "weight": "500",
+      "lh": "39.6px",
+      "ls": "-0.72px",
+      "color": "rgb(0, 0, 0)",
+      "margin": "0px"
+    },
+    {
+      "tag": "h2",
+      "text": "Starting with Infisical is simple, fast, and free.",
+      "font": "alliance",
+      "size": "46px",
+      "weight": "500",
+      "lh": "48.3px",
+      "ls": "-1.15px",
+      "color": "rgb(0, 0, 0)",
+      "margin": "0px"
+    }
+  ],
+  "h3s": [
+    {
+      "tag": "h3",
+      "text": "Secrets Management",
+      "font": "alliance",
+      "size": "25.92px",
+      "weight": "500",
+      "lh": "28.512px",
+      "ls": "-0.5184px",
+      "color": "rgb(0, 0, 0)",
+      "margin": "0px"
+    },
+    {
+      "tag": "h3",
+      "text": "Certificate Management",
+      "font": "alliance",
+      "size": "25.92px",
+      "weight": "500",
+      "lh": "28.512px",
+      "ls": "-0.5184px",
+      "color": "rgb(0, 0, 0)",
+      "margin": "0px"
+    },
+    {
+      "tag": "h3",
+      "text": "Privileged Access Management",
+      "font": "alliance",
+      "size": "25.92px",
+      "weight": "500",
+      "lh": "28.512px",
+      "ls": "-0.5184px",
+      "color": "rgb(0, 0, 0)",
+      "margin": "0px"
+    },
+    {
+      "tag": "h3",
+      "text": "We support your stack.",
+      "font": "alliance",
+      "size": "36px",
+      "weight": "500",
+      "lh": "39.6px",
+      "ls": "-0.72px",
+      "color": "rgb(0, 0, 0)",
+      "margin": "0px"
+    }
+  ],
+  "eyebrows": [
+    {
+      "tag": "div",
+      "text": "Compare",
+      "font": "alliance",
+      "size": "10px",
+      "weight": "400",
+      "lh": "15px",
+      "ls": "0.4px",
+      "color": "rgba(38, 38, 38, 0.32)",
+      "margin": "0px"
+    },
+    {
+      "tag": "span",
+      "text": "Time",
+      "font": "alliance",
+      "size": "10px",
+      "weight": "500",
+      "lh": "15px",
+      "ls": "0.4px",
+      "color": "rgb(153, 158, 168)",
+      "margin": "0px"
+    },
+    {
+      "tag": "span",
+      "text": "Activity",
+      "font": "alliance",
+      "size": "10px",
+      "weight": "500",
+      "lh": "15px",
+      "ls": "0.4px",
+      "color": "rgb(128, 133, 145)",
+      "margin": "0px"
+    },
+    {
+      "tag": "span",
+      "text": "Duration",
+      "font": "alliance",
+      "size": "10px",
+      "weight": "500",
+      "lh": "15px",
+      "ls": "0.4px",
+      "color": "rgb(153, 158, 168)",
+      "margin": "0px"
+    },
+    {
+      "tag": "span",
+      "text": "Common name",
+      "font": "alliance",
+      "size": "10px",
+      "weight": "500",
+      "lh": "15px",
+      "ls": "0.4px",
+      "color": "rgb(128, 133, 145)",
+      "margin": "0px"
+    },
+    {
+      "tag": "span",
+      "text": "Status",
+      "font": "alliance",
+      "size": "10px",
+      "weight": "500",
+      "lh": "15px",
+      "ls": "0.4px",
+      "color": "rgb(128, 133, 145)",
+      "margin": "0px"
+    }
+  ],
+  "header": {
+    "height": 10205,
+    "bg": "rgba(0, 0, 0, 0)",
+    "borderBottom": "0px rgb(229, 231, 235)",
+    "position": "static",
+    "backdrop": "none",
+    "links": [
+      {
+        "t": "",
+        "size": "16px",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "t": "Platform",
+        "size": "14px",
+        "color": "rgb(82, 82, 91)"
+      },
+      {
+        "t": "Secrets Management",
+        "size": "14px",
+        "color": "rgb(82, 82, 91)"
+      },
+      {
+        "t": "Certificate Management",
+        "size": "14px",
+        "color": "rgb(82, 82, 91)"
+      },
+      {
+        "t": "Privileged Access",
+        "size": "14px",
+        "color": "rgb(82, 82, 91)"
+      },
+      {
+        "t": "Agent Vault",
+        "size": "14px",
+        "color": "rgb(82, 82, 91)"
+      },
+      {
+        "t": "Pricing",
+        "size": "14px",
+        "color": "rgb(82, 82, 91)"
+      },
+      {
+        "t": "Developers",
+        "size": "14px",
+        "color": "rgb(82, 82, 91)"
+      },
+      {
+        "t": "Docs",
+        "size": "14px",
+        "color": "rgb(82, 82, 91)"
+      },
+      {
+        "t": "Community",
+        "size": "14px",
+        "color": "rgb(82, 82, 91)"
+      },
+      {
+        "t": "Resources",
+        "size": "14px",
+        "color": "rgb(82, 82, 91)"
+      },
+      {
+        "t": "Blog",
+        "size": "14px",
+        "color": "rgb(82, 82, 91)"
+      }
+    ]
+  },
+  "buttons": [
+    {
+      "t": "Talk to an expertTalk to an ex",
+      "bg": "rgb(238, 238, 238)",
+      "color": "rgb(0, 0, 0)",
+      "radius": "0px",
+      "pad": "0px 16px",
+      "border": "1px solid rgb(238, 238, 238)",
+      "size": "12px",
+      "weight": "500",
+      "h": 36,
+      "shadow": "none"
+    },
+    {
+      "t": "Get started for free",
+      "bg": "rgb(0, 0, 0)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "0px",
+      "pad": "0px 16px",
+      "border": "1px solid rgb(0, 0, 0)",
+      "size": "12px",
+      "weight": "500",
+      "h": 36,
+      "shadow": "none"
+    },
+    {
+      "t": "Get started for free",
+      "bg": "rgb(0, 0, 0)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "0px",
+      "pad": "0px 16px",
+      "border": "1px solid rgb(0, 0, 0)",
+      "size": "14px",
+      "weight": "500",
+      "h": 40,
+      "shadow": "none"
+    },
+    {
+      "t": "Talk to an expertTalk to an ex",
+      "bg": "rgb(238, 238, 238)",
+      "color": "rgb(0, 0, 0)",
+      "radius": "0px",
+      "pad": "0px 16px",
+      "border": "1px solid rgb(238, 238, 238)",
+      "size": "14px",
+      "weight": "500",
+      "h": 40,
+      "shadow": "none"
+    },
+    {
+      "t": "Compliant by designSOC 2, HIPA",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 0)",
+      "radius": "0px",
+      "pad": "40px",
+      "border": "0px solid rgb(229, 231, 235)",
+      "size": "16px",
+      "weight": "400",
+      "h": 166,
+      "shadow": "none"
+    },
+    {
+      "t": "“Infisical is a rare developer",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(255, 255, 255)",
+      "radius": "0px",
+      "pad": "32px",
+      "border": "1px solid rgb(209, 209, 209)",
+      "size": "16px",
+      "weight": "400",
+      "h": 360,
+      "shadow": "none"
+    },
+    {
+      "t": "“What impressed us most was th",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 0)",
+      "radius": "0px",
+      "pad": "32px",
+      "border": "1px solid rgb(209, 209, 209)",
+      "size": "16px",
+      "weight": "400",
+      "h": 360,
+      "shadow": "none"
+    },
+    {
+      "t": "“Infisical removed a lot of th",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 0)",
+      "radius": "0px",
+      "pad": "32px",
+      "border": "1px solid rgb(209, 209, 209)",
+      "size": "16px",
+      "weight": "400",
+      "h": 360,
+      "shadow": "none"
+    }
+  ],
+  "grids": [
+    {
+      "cls": "jsx-d1dcb69e238f30d6 stage-split",
+      "cols": 2,
+      "template": "643.844px 596.156px",
+      "gap": "56px",
+      "w": 1296
+    },
+    {
+      "cls": "",
+      "cols": 6,
+      "template": "187.203px 187.219px 187.203px 187.219px 187.203px 187.219px",
+      "gap": "34.56px",
+      "w": 1296
+    },
+    {
+      "cls": "v2-stack-mobile grid",
+      "cols": 2,
+      "template": "385.172px 747.703px",
+      "gap": "normal",
+      "w": 1135
+    },
+    {
+      "cls": "v2-broker-grid relative",
+      "cols": 3,
+      "template": "407.969px 509.953px 247.703px",
+      "gap": "normal 53.2px",
+      "w": 1296
+    },
+    {
+      "cls": "v2-vault-points grid w-full",
+      "cols": 3,
+      "template": "405.875px 405.875px 405.875px",
+      "gap": "39.2px",
+      "w": 1296
+    },
+    {
+      "cls": "v2-stack-mobile grid",
+      "cols": 2,
+      "template": "747.688px 385.188px",
+      "gap": "normal",
+      "w": 1135
+    },
+    {
+      "cls": "v2-stack-mobile grid",
+      "cols": 2,
+      "template": "385.172px 747.703px",
+      "gap": "normal",
+      "w": 1135
+    },
+    {
+      "cls": "v2-stack-mobile grid",
+      "cols": 2,
+      "template": "635.344px 497.516px",
+      "gap": "normal",
+      "w": 1135
+    },
+    {
+      "cls": "",
+      "cols": 12,
+      "template": "100.797px 100.797px 100.797px 100.797px 100.797px 100.797px 100.797px 100.797px 100.797px 100.797px 100.797px 100.797px",
+      "gap": "14px",
+      "w": 1364
+    },
+    {
+      "cls": "v2-feature-row grid",
+      "cols": 4,
+      "template": "283.219px 283.219px 283.219px 283.219px",
+      "gap": "normal",
+      "w": 1135
+    }
+  ],
+  "containers": [
+    "1440px",
+    "720px",
+    "640px",
+    "72%",
+    "44%"
+  ],
+  "images": [
+    {
+      "alt": "Logo",
+      "src": "470455-Frame%252039263-cdfad6-original-1677657684%25201.webp&w=96&q=75",
+      "y": 807,
+      "h": 19,
+      "w": 84
+    },
+    {
+      "alt": "Coupa",
+      "src": "https://infisical.com/images/v2/marquee/coupa-logo.svg",
+      "y": 810,
+      "h": 28,
+      "w": 93
+    },
+    {
+      "alt": "DB",
+      "src": "age?url=%2Fimages%2Fv2%2Fmarquee%2FDB2019AL01950_medium.webp&w=64&q=75",
+      "y": 791,
+      "h": 50,
+      "w": 50
+    },
+    {
+      "alt": "Excalidraw",
+      "src": "https://infisical.com/images/v2/marquee/excalidraw-logo.svg",
+      "y": 816,
+      "h": 16,
+      "w": 111
+    },
+    {
+      "alt": "Hinge",
+      "src": "images%2Fv2%2Fmarquee%2FHinge_Health_idafji3_Jc_1%25201.webp&w=96&q=75",
+      "y": 803,
+      "h": 28,
+      "w": 66
+    },
+    {
+      "alt": "First",
+      "src": "ext/image?url=%2Fimages%2Fv2%2Fmarquee%2Ffirst-american.webp&w=96&q=75",
+      "y": 802,
+      "h": 44,
+      "w": 71
+    },
+    {
+      "alt": "LGE",
+      "src": "?url=%2Fimages%2Fv2%2Fmarquee%2FLGE_Logo_Mono_Black_RGB.webp&w=96&q=75",
+      "y": 794,
+      "h": 45,
+      "w": 83
+    },
+    {
+      "alt": "Hf",
+      "src": "rl=%2Fimages%2Fv2%2Fmarquee%2Fhf-logo-with-title%25201.webp&w=128&q=75",
+      "y": 810,
+      "h": 28,
+      "w": 124
+    },
+    {
+      "alt": "Lucid",
+      "src": "rquee%2FLucid-Primary-Logo-CG100-onClear-np-RGB-L%25201.webp&w=96&q=75",
+      "y": 805,
+      "h": 22,
+      "w": 92
+    },
+    {
+      "alt": "Id",
+      "src": "Fimages%2Fv2%2Fmarquee%2Fid8AXn3eLj_1780593401283%25201.webp&w=96&q=75",
+      "y": 815,
+      "h": 18,
+      "w": 84
+    },
+    {
+      "alt": "Ups",
+      "src": "ext/image?url=%2Fimages%2Fv2%2Fmarquee%2FUps_logo%25201.webp&w=48&q=75",
+      "y": 794,
+      "h": 45,
+      "w": 45
+    },
+    {
+      "alt": "Iddphxsbaf",
+      "src": "images%2Fv2%2Fmarquee%2FidDPHxsbaf_1780593451253%25201.webp&w=128&q=75",
+      "y": 816,
+      "h": 18,
+      "w": 119
+    }
+  ],
+  "fonts": [
+    "JetBrains Mono 500",
+    "alliance normal",
+    "alliance Fallback normal"
+  ]
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" width="1254" height="1254" role="img" aria-label="Sahajbooks logo">
+  <defs>
+    <linearGradient id="mark" gradientUnits="userSpaceOnUse" x1="300" y1="1100" x2="960" y2="200">
+      <stop offset="0" stop-color="#a1a1aa"/>
+      <stop offset="0.55" stop-color="#e4e4e7"/>
+      <stop offset="1" stop-color="#fafafa"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="60%">
+      <stop offset="0" stop-color="#18181b"/>
+      <stop offset="1" stop-color="#09090b"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1254" height="1254" rx="280" fill="url(#glow)"/>
+  <rect x="3" y="3" width="1248" height="1248" rx="277" fill="none" stroke="#27272a" stroke-width="6"/>
+
+  <!-- Mark -->
+  <g fill="none" stroke="url(#mark)" stroke-width="98" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M858 368 L646 262 L345 438 Q285 515 340 590 L692 815"/>
+    <path d="M552 482 L945 722 Q1005 790 950 858 L648 1050 L340 868 Q298 830 302 785 L318 748"/>
+  </g>
+  <path fill="url(#mark)" d="M932 418 C942 416 946 424 946 436 C950 480 950 520 946 530 C940 560 928 575 912 572 C900 568 895 560 885 548 C870 530 860 520 848 510 C835 500 832 490 840 478 C850 468 900 440 932 418 Z"/>
+</svg>

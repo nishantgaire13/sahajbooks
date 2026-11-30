@@ -1,0 +1,239 @@
+{
+  "headerLink": null,
+  "headerCta": null,
+  "headerCtaBox": null,
+  "heroMark": [
+    {
+      "text": "for Developers and Agents",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "padding": "0px",
+      "color": "rgb(0, 0, 0)",
+      "borderRadius": "0px",
+      "box": {
+        "h": 57
+      }
+    },
+    {
+      "text": "Developers",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "padding": "2.8512px 8.5536px",
+      "color": "rgb(0, 0, 0)",
+      "borderRadius": "0px",
+      "box": {
+        "h": 58
+      }
+    },
+    {
+      "text": "Developers",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "padding": "0px",
+      "color": "rgb(0, 0, 0)",
+      "borderRadius": "0px",
+      "box": {
+        "h": 57
+      }
+    },
+    {
+      "text": "Agents",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "padding": "2.8512px 8.5536px",
+      "color": "rgb(0, 0, 0)",
+      "borderRadius": "0px",
+      "box": {
+        "h": 58
+      }
+    },
+    {
+      "text": "Agents",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "padding": "0px",
+      "color": "rgb(0, 0, 0)",
+      "borderRadius": "0px",
+      "box": {
+        "h": 57
+      }
+    }
+  ],
+  "heroSub": {
+    "fontSize": "18px",
+    "lineHeight": "27px",
+    "letterSpacing": "-0.18px",
+    "color": "rgb(85, 85, 85)",
+    "maxWidth": "496.584px",
+    "w": 497
+  },
+  "eyebrowBadge": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "color": "rgb(0, 0, 0)",
+    "fontSize": "16px",
+    "padding": "0px",
+    "border": "0px solid rgb(229, 231, 235)",
+    "borderRadius": "0px",
+    "fontWeight": "400"
+  },
+  "eyebrowLabel": {
+    "fontSize": "12px",
+    "letterSpacing": "0.24px",
+    "textTransform": "uppercase",
+    "color": "rgb(0, 0, 0)",
+    "fontWeight": "500",
+    "lineHeight": "13.2px",
+    "parentBorderLeft": "0px solid rgb(229, 231, 235)"
+  },
+  "sectionPadding": [
+    {
+      "cls": "jsx-d1dcb69e238f30d6 hero-experiment stage-hero",
+      "pad": "123.2px 0px 112px",
+      "bg": "rgb(255, 255, 255)",
+      "h": 900
+    },
+    {
+      "cls": "v2-vault-section relative w-full",
+      "pad": "0px",
+      "bg": "rgb(17, 17, 17)",
+      "h": 1071
+    },
+    {
+      "cls": "relative w-full overflow-hidden bg-v2-bg",
+      "pad": "0px",
+      "bg": "rgb(255, 255, 255)",
+      "h": 496
+    }
+  ],
+  "chip": {
+    "text": "Expired",
+    "backgroundColor": "rgb(250, 235, 235)",
+    "color": "rgb(184, 41, 36)",
+    "fontSize": "10px",
+    "fontWeight": "500",
+    "padding": "2px 8px",
+    "borderRadius": "0px",
+    "border": "0px solid rgb(229, 231, 235)",
+    "lineHeight": "15px"
+  },
+  "table": {
+    "head": null,
+    "cell": null
+  },
+  "quoteCard": {
+    "padding": "8px 0px 78px",
+    "border": "0px solid rgb(229, 231, 235)",
+    "borderRadius": "0px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "fontSize": "16px",
+    "lineHeight": "24px"
+  },
+  "chevronLink": null,
+  "footer": {
+    "bg": "rgb(255, 255, 255)",
+    "pad": "0px",
+    "border": "0px solid rgb(229, 231, 235)",
+    "h": 532
+  },
+  "footerHeading": {
+    "fontSize": "16px",
+    "letterSpacing": "normal",
+    "textTransform": "none",
+    "color": "rgb(255, 255, 255)",
+    "fontWeight": "400"
+  },
+  "footerLink": {
+    "fontSize": "16px",
+    "color": "rgb(255, 255, 255)",
+    "lineHeight": "24px",
+    "padding": "0px"
+  },
+  "radii": [
+    "22%",
+    "3px",
+    "50%",
+    "999px",
+    "1px",
+    "9999px"
+  ],
+  "borders": [
+    "1px rgb(226, 226, 226)",
+    "1px rgb(238, 238, 238)",
+    "1px rgb(0, 0, 0)",
+    "1px oklab(0 0 0 / 0.2)",
+    "1px oklab(0 0 0 / 0.28)",
+    "1px oklab(0.920077 -0.0932496 0.179308 / 0.7)",
+    "1px color(srgb 0.981176 0.997647 0.630588)",
+    "1px rgb(219, 222, 229)",
+    "1px rgb(59, 165, 93)",
+    "1px rgb(209, 209, 209)",
+    "1px rgb(255, 255, 255)",
+    "1px rgb(74, 74, 83)",
+    "1px rgb(209, 214, 224)",
+    "1px rgb(128, 128, 128)"
+  ],
+  "fontFaces": [
+    {
+      "family": "\"Departure Mono\"",
+      "weight": "400",
+      "style": "normal",
+      "src": "DepartureMono-Regular.woff2"
+    },
+    {
+      "family": "\"JetBrains Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "7ad3736e903bfaa5-s.woff2"
+    },
+    {
+      "family": "\"JetBrains Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "3150dd0728fab2c3-s.woff2"
+    },
+    {
+      "family": "\"JetBrains Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "e3db186a51b1f2b3-s.woff2"
+    },
+    {
+      "family": "\"JetBrains Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "3647a4d8cc3a67ad-s.woff2"
+    },
+    {
+      "family": "\"JetBrains Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "ad50a964c4297b83-s.woff2"
+    },
+    {
+      "family": "\"JetBrains Mono\"",
+      "weight": "500",
+      "style": "normal",
+      "src": "a36735a804b49f85-s.p.woff2"
+    },
+    {
+      "family": "\"JetBrains Mono Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": null
+    },
+    {
+      "family": "alliance",
+      "weight": "",
+      "style": "",
+      "src": "1ffe07d363e628e4-s.p.otf"
+    },
+    {
+      "family": "\"alliance Fallback\"",
+      "weight": "",
+      "style": "",
+      "src": null
+    }
+  ],
+  "containerWidths": [
+    1440,
+    1364,
+    1352,
+    1296,
+    1135
+  ]
+}
