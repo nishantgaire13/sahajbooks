@@ -15,11 +15,9 @@ import { CheckItem, SectionHead } from "@/components/ui";
 import { JsonLd } from "@/components/json-ld";
 import { Icon, type IconName } from "@/components/icons";
 import {
-  comparison,
   process,
   serviceBySlug,
   services,
-  stats,
   type Service,
 } from "@/lib/content";
 import { faqSchema } from "@/lib/schema";
@@ -82,9 +80,10 @@ function FeatureBlock({
   );
 }
 
-/* The three featured services get their own blocks; these four complete the set. */
+/* The three featured services get their own blocks; these complete the set. */
 const COVER_SLUGS = [
   "corporation-tax",
+  "year-end-accounts",
   "self-assessment",
   "cis-scheme",
   "management-accounts",
@@ -94,15 +93,11 @@ const coverServices = COVER_SLUGS.map((slug) => serviceBySlug(slug)!);
 
 const coverIcons: Record<string, IconName> = {
   "corporation-tax": "folder",
+  "year-end-accounts": "calendar",
   "self-assessment": "receipt",
   "cis-scheme": "users",
   "management-accounts": "chart",
 };
-
-const MONTHS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
-
-/* Illustrative on-time rate per month; the December bar is the current month. */
-const FILING = [88, 94, 97, 92, 99, 96, 100, 95, 98, 99, 97, 100];
 
 const STEP_TONES = [
   { tone: "#2f7d4f", soft: "#e7f6dd" },
@@ -114,7 +109,6 @@ const STEP_TONES = [
 export default function HomePage() {
   const bookkeeping = services[1];
   const payroll = services[0];
-  const yearEnd = services[3];
 
   return (
     <>
@@ -243,15 +237,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ================= FEATURE: YEAR-END ================= */}
-      <section id="year-end" className="section-tight border-t border-line">
-        <div className="shell">
-          <FeatureBlock service={yearEnd} markText="signed and filed" />
-        </div>
-      </section>
-
       {/* ================= REMAINING SERVICES ================= */}
-      <section className="section-tight pb-16">
+      <section id="year-end" className="section-tight pb-16">
         <div className="shell">
           <div className="flex flex-col gap-4 border-t border-line pt-10 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -307,7 +294,7 @@ export default function HomePage() {
               </span>
               <span className="bundle__body">
                 Books, payroll, VAT, CT600, year-end, self-assessment and CIS
-                under a single engagement — at a lower combined rate.
+                under a single engagement, at a lower combined rate.
               </span>
             </span>
             <span className="bundle__side">
@@ -320,197 +307,6 @@ export default function HomePage() {
               </span>
             </span>
           </Link>
-        </div>
-      </section>
-
-      {/* ================= TRACK RECORD ================= */}
-      <section className="border-y border-line bg-paper-2">
-        <div className="shell section">
-          <SectionHead
-            eyebrow="Track record"
-            title={
-              <>
-                Built for UK businesses,{" "}
-                <span className="mark">delivered from Kathmandu.</span>
-              </>
-            }
-            body="Remote delivery at a fraction of UK firm prices, with the same accuracy and compliance standards your business is entitled to."
-            action={{ label: "Why SahajBooks", href: "/about" }}
-          />
-
-          <div className="record">
-            <div className="record__stats">
-              {stats.map((stat) => (
-                <div className="record__stat" key={stat.label}>
-                  <span className="record__num">{stat.value}</span>
-                  <p className="record__label">{stat.label}</p>
-                  <p className="record__detail">{stat.detail}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="record__panel">
-              <div className="record__head">
-                <span className="record__live">
-                  <i />
-                  Filing ledger
-                </span>
-                <span className="mono record__head-note">
-                  Trailing 12 months · all HMRC submissions
-                </span>
-                <span className="chip chip--ok record__head-chip">
-                  No missed deadlines
-                </span>
-              </div>
-
-              <div className="record__body">
-                <div className="record__filings">
-                  <div className="record__filings-head">
-                    <div>
-                      <p className="mono record__kicker">On-time filing rate</p>
-                      <p className="record__big">
-                        99<span>%</span>
-                      </p>
-                    </div>
-                    <p className="record__note">
-                      Every filing submitted before its deadline, month after
-                      month.
-                    </p>
-                  </div>
-
-                  <div className="record__chart" aria-hidden="true">
-                    <span className="record__rule" />
-                    <div className="record__bars">
-                      {FILING.map((value, index) => (
-                        <div className="record__bar" key={`${MONTHS[index]}-${index}`}>
-                          <span className="record__bar-track">
-                            <span
-                              className={`record__bar-fill${
-                                index === 11 ? " record__bar-fill--now" : ""
-                              }`}
-                              style={{
-                                height: `${value}%`,
-                                animationDelay: `${index * 55}ms`,
-                              }}
-                            />
-                          </span>
-                          <em>{MONTHS[index]}</em>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="record__cost">
-                  <p className="mono record__kicker">Typical engagement</p>
-                  <div className="record__price">
-                    <b>£1,200</b>
-                    <span>/year</span>
-                  </div>
-                  <p className="record__cost-note">
-                    Books, VAT and year-end accounts. A typical UK firm charges
-                    £3,600 for the same scope.
-                  </p>
-
-                  <div className="record__compare">
-                    <div className="record__row record__row--us">
-                      <span>SahajBooks</span>
-                      <i aria-hidden="true">
-                        <b style={{ width: "33%" }} />
-                      </i>
-                      <em>£1,200</em>
-                    </div>
-                    <div className="record__row">
-                      <span>Typical UK firm</span>
-                      <i aria-hidden="true">
-                        <b style={{ width: "100%" }} />
-                      </i>
-                      <em className="record__row-strike">£3,600</em>
-                    </div>
-                  </div>
-
-                  <p className="record__save">
-                    Average saving <b>£2,400</b> a year
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= COMPARISON ================= */}
-      <section className="section">
-        <div className="shell">
-          <SectionHead
-            eyebrow="Why SahajBooks"
-            title={
-              <>
-                The better way to handle{" "}
-                <span className="mark">your UK compliance.</span>
-              </>
-            }
-            body="One setup, no hidden fees, a dedicated contact. Everything you need without overpaying a UK firm."
-          />
-
-          <div className="versus">
-            <div className="versus__card versus__card--us">
-              <span className="versus__sheen" aria-hidden="true" />
-              <div className="versus__head">
-                <span className="versus__name">SahajBooks</span>
-                <span className="versus__tag">Recommended</span>
-              </div>
-              <p className="versus__lead">
-                One team, one fixed fee, every deadline covered.
-              </p>
-              <ul className="versus__list">
-                {comparison.map((row) => (
-                  <li key={row.feature}>
-                    <span className="versus__mark versus__mark--yes">
-                      <Icon name="check" size={10} strokeWidth={2.6} />
-                    </span>
-                    <span className="versus__feature">{row.feature}</span>
-                    <b>{row.us}</b>
-                  </li>
-                ))}
-              </ul>
-              <div className="versus__foot">
-                <Link href="/pricing" className="versus__cta">
-                  See pricing
-                  <Icon name="arrow" size={12} />
-                </Link>
-                <span className="mono versus__fine">
-                  No contract · fixed monthly fee
-                </span>
-              </div>
-            </div>
-
-            <div className="versus__card versus__card--them">
-              <div className="versus__head">
-                <span className="versus__name">Typical UK firm</span>
-                <span className="versus__tag versus__tag--muted">
-                  For comparison
-                </span>
-              </div>
-              <p className="versus__lead">
-                Hourly billing, rotating contacts, longer waits.
-              </p>
-              <ul className="versus__list">
-                {comparison.map((row) => (
-                  <li key={row.feature}>
-                    <span className="versus__mark versus__mark--no" aria-hidden="true">
-                      ×
-                    </span>
-                    <span className="versus__feature">{row.feature}</span>
-                    <b>{row.them}</b>
-                  </li>
-                ))}
-              </ul>
-              <p className="mono versus__fine versus__fine--end">
-                Based on quotes for comparable scope, 2025
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 

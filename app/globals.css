@@ -2218,13 +2218,13 @@ html[data-theme="dark"] {
 
   .feature {
     display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: clamp(32px, 4vw, 56px);
     align-items: center;
   }
 
   .feature--reverse {
-    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   }
 
   .feature--reverse .feature__copy {
@@ -2309,6 +2309,31 @@ html[data-theme="dark"] {
   .feature__stage-inner {
     position: relative;
     z-index: 2;
+  }
+
+  /* The mockup is supporting evidence, not the hero. Keep only the summary
+     rows (KPIs plus chart) at every width so the block stays compact. */
+  .feature__stage .dash__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feature__stage .dash__actions,
+  .feature__stage .dash__table-card,
+  .feature__stage .dash__aside {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .feature__stage-inner {
+      max-width: 660px;
+      margin-inline: auto;
+    }
+
+    .feature__stage .dash__chart-body,
+    .feature__stage .dash__yaxis,
+    .feature__stage .dash__plot {
+      height: 108px;
+    }
   }
 
   .service-visual__stage {
@@ -6470,7 +6495,7 @@ html[data-theme="dark"] .hero-stage::before {
 
 .cover__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
   margin-top: 28px;
 }
@@ -7678,6 +7703,12 @@ html[data-theme="dark"] .tgrid__card:hover {
 /* ---- responsive --------------------------------------------------------- */
 
 @media (max-width: 1100px) {
+  .cover__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
   .cover__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -34,7 +34,7 @@ Copy `.env.example` to `.env.local`.
 
 | Path | Notes |
 | --- | --- |
-| `/` | Homepage: hero console, services, compliance vault, cover grid, track record, comparison, testimonials, process. |
+| `/` | Homepage: hero console, services, compliance vault, cover grid, bundle band, testimonials, process. |
 | `/services` | Centred hero, seven service dashboard tiles plus a bespoke CTA, buying options. |
 | `/services/[slug]` | Seven detail pages (`payroll-rti`, `bookkeeping-vat`, `corporation-tax`, `year-end-accounts`, `self-assessment`, `cis-scheme`, `management-accounts`). |
 | `/pricing` | Three bundle plans with monthly/annual billing, individual fees and the MTD check folded away, FAQ. |
@@ -291,27 +291,20 @@ with smaller gaps.
 
 Dashboard density follows the container, not the viewport. Under 700px the hero
 console hides the spend/activity pair and shortens its chart; the service
-dashboards drop the quick-action row, recent-transactions table and side column
-under a 560px container, leaving the balance, KPIs and cashflow chart. The same
+dashboards always show just the balance, KPIs and cashflow chart, dropping the
+quick-action row, recent-transactions table and side column. The same
 `@container` rules therefore compact the dashboards on service pages too.
 
 ### Home page composition
 
 Beyond the service blocks, `app/page.tsx` carries five sections:
 
-- **Cover grid** — exactly four remaining services (CT600, SA100, CIS and
-  management accounts) as `.cover-card` links. Four across above 1100px, 2×2
-  below it; each card lifts a green edge and arrow on hover.
+- **Cover grid** — exactly five remaining services (CT600, year-end accounts,
+  SA100, CIS and management accounts) as `.cover-card` links. Five across above
+  1100px, three across to 760px and two to 600px; each card lifts a green edge
+  and arrow on hover.
 - **Bundle band** — `.bundle` is a dark, grain-lit link to `/pricing` with a
   moving glow and blueprint grid, priced at £150/mo.
-- **Track record** — `.record` pairs four `.record__stat` figures with a
-  `.record__panel`: a “Filing ledger” header, a trailing-12-month filing chart
-  (`.record__bar-fill`, staggered by index) and a cost comparison with animated
-  savings bars. The dot on the panel header is a status indicator, not a pill.
-- **Comparison** — `.versus` puts a recommended SahajBooks card beside a
-  typical UK firm. The recommended card carries a slow sheen
-  (`.versus__sheen`), a square “Recommended” tag and green ticks; the
-  competitor card is muted. Tags use plain text — no dotted labels.
 - **Customer stories** — `components/testimonials-grid.tsx` renders the nine
   stories as dashed cards in a 3/2/1-column grid that glides slowly upward on a
   46s loop. The set is duplicated inside `.tgrid__track` so the loop has no
@@ -344,8 +337,8 @@ and no side panel.
   disabled under reduced motion. Every tile links to its detail page.
 - Below the grid, “How to buy” is a centred `SectionHead` over a hairline
   three-column `.svc-buy` band (single service, bundled plan, bespoke scope) and
-  a link to `/pricing`. The comparison now lives only on the homepage
-  (`.versus`), not here.
+  a link to `/pricing`; the homepage keeps the same pricing intent through the
+  bundle band.
 
 ### Pricing, about and contact
 
