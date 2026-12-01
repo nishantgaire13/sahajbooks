@@ -953,14 +953,68 @@ html[data-theme="dark"] {
      so one layer is always fully visible. */
   .logo-rail {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     align-items: center;
     gap: clamp(20px, 2.4vw, 38px);
   }
 
-  @media (min-width: 1024px) {
+  /* Below 1024px the rail is a single drifting line, not a two-row grid. */
+  .logo-marquee {
+    display: none;
+    overflow: hidden;
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      #000 7%,
+      #000 93%,
+      transparent 100%
+    );
+  }
+
+  .logo-marquee__track {
+    display: flex;
+    width: max-content;
+    animation: logo-marquee 26s linear infinite;
+  }
+
+  .logo-marquee__group {
+    display: flex;
+    align-items: center;
+    gap: 46px;
+    padding-right: 46px;
+  }
+
+  .logo-marquee__item {
+    display: grid;
+    place-items: center;
+    width: 104px;
+    height: 44px;
+    flex: none;
+    container-type: inline-size;
+  }
+
+  @keyframes logo-marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (max-width: 1023px) {
     .logo-rail {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      display: none;
+    }
+
+    .logo-marquee {
+      display: block;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo-marquee__track {
+      animation: none;
     }
   }
 
@@ -2187,16 +2241,6 @@ html[data-theme="dark"] {
     align-items: baseline;
     justify-content: space-between;
     gap: 12px 18px;
-  }
-
-  .feature__price {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-faint);
-    white-space: nowrap;
   }
 
   .feature__title {
@@ -9975,3 +10019,246 @@ html[data-theme="dark"] .svc-tile--cta:hover {
     transform: none;
   }
 }
+
+/* ==========================================================================
+   Mobile compression
+   --------------------------------------------------------------------------
+   Phones get the same composition in less vertical space: a two-line hero
+   headline, side-by-side hero buttons, compact dashboards, a single-line logo
+   rail and a shorter compliance sequence. Desktop is untouched.
+   ========================================================================== */
+
+.hero-cta__short {
+  display: none;
+}
+
+.vault-point__body--short {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .h-hero {
+    font-size: clamp(1.3rem, 6.2vw, 1.85rem);
+    line-height: 1.14;
+    letter-spacing: -0.026em;
+  }
+
+  .hero-actions {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .hero-actions .btn {
+    height: 40px;
+    padding: 0 12px;
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .hero-actions .btn::before {
+    font-size: 13px;
+  }
+
+  .hero-actions .btn--primary {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .hero-actions .btn--secondary {
+    flex: none;
+  }
+
+  .hero-cta__long {
+    display: none;
+  }
+
+  .hero-cta__short {
+    display: inline;
+  }
+
+  .section-tight {
+    padding-block: 34px;
+  }
+
+  .feature {
+    gap: 24px;
+  }
+
+  .feature__meta .eyebrow {
+    font-size: 11px;
+  }
+
+  .feature__title {
+    margin-top: 14px;
+    font-size: clamp(1.35rem, 6.4vw, 1.7rem);
+    line-height: 1.12;
+  }
+
+  .feature__body {
+    margin-top: 12px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+
+  .feature__list {
+    gap: 7px;
+    margin-top: 16px;
+  }
+
+  .feature__list li > span:last-child {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .feature__actions {
+    margin-top: 18px;
+  }
+
+  .vault {
+    padding-block: 40px;
+  }
+
+  .vault__head {
+    gap: 12px;
+  }
+
+  .vault__title {
+    font-size: 1.42rem;
+    line-height: 1.14;
+  }
+
+  .vault__cta {
+    margin-top: 2px;
+  }
+
+  .flow {
+    gap: 18px;
+    margin-top: 22px;
+  }
+
+  .flow__card-bar {
+    height: 34px;
+    padding-inline: 12px;
+    font-size: 9.5px;
+  }
+
+  .flow__card-main {
+    padding: 12px 12px 10px;
+  }
+
+  .flow__card-amount {
+    margin-top: 6px;
+    font-size: 26px;
+  }
+
+  .flow__card-sub {
+    margin-top: 5px;
+    font-size: 9.5px;
+  }
+
+  .flow__meter {
+    margin-top: 11px;
+  }
+
+  .flow__rows {
+    margin-top: 9px;
+  }
+
+  .flow__rows li {
+    padding: 5px 0;
+    font-size: 10.5px;
+  }
+
+  .flow__card-foot {
+    padding: 7px 12px;
+  }
+
+  .flow__node {
+    padding: 7px 10px;
+  }
+
+  .flow__node-name {
+    font-size: 11.5px;
+  }
+
+  .flow__link {
+    height: 28px;
+  }
+
+  .flow__link--a {
+    height: 44px;
+    margin-top: -20px;
+  }
+
+  .flow__check-label {
+    display: none;
+  }
+
+  .vault__points {
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .vault-point__title {
+    font-size: 15.5px;
+  }
+
+  .vault-point__body {
+    margin-top: 6px;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .vault-point__body--long {
+    display: none;
+  }
+
+  .vault-point__body--short {
+    display: inline;
+  }
+}
+
+@media (max-width: 700px) {
+  .hc__side {
+    display: none;
+  }
+
+  .hc__chart {
+    min-height: 150px;
+  }
+
+  .hc__plot {
+    min-height: 78px;
+  }
+
+  .hc__plot-area {
+    min-height: 70px;
+  }
+}
+
+@container (max-width: 560px) {
+  .dash__actions,
+  .dash__table-card,
+  .dash__aside {
+    display: none;
+  }
+
+  .dash__chart {
+    padding: 8px 9px 9px;
+  }
+
+  .dash__yaxis,
+  .dash__plot {
+    height: 74px;
+  }
+
+  .dash__xaxis {
+    margin-top: 2px;
+  }
+
+  .dash__card-head {
+    align-items: center;
+  }
+}
+

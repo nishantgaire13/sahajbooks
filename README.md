@@ -181,18 +181,21 @@ sharp at any size. FreeAgent, HMRC MTD and Companies House are set as wordmarks
 in the logotype face (Alliance was too thin at this size), with the MTD tag in
 JetBrains Mono.
 
-The row copies infisical.com's logo rail rather than a scrolling marquee: a grid
-of 56px slots spaced `clamp(20px, 2.4vw, 38px)` apart, six across on desktop and
-three below 1024px. Every slot stacks two layers on an 8s cycle with a short,
-sequential handoff: the outgoing mark lifts and blurs out between 40% and 44%,
-the incoming one rises into focus from 42% to 46%. Their ramps only touch for a
-fraction of a second, so a slot is never two legible marks superimposed, and the
-six slots never repeat a brand. `prefers-reduced-motion` stops the swap and shows
-all six slots at once.
+On desktop the rail follows infisical.com rather than a scrolling marquee: a grid
+of 56px slots spaced `clamp(20px, 2.4vw, 38px)` apart, six across. Every slot
+stacks two layers on an 8s cycle with a short, sequential handoff: the outgoing
+mark lifts and blurs out between 40% and 44%, the incoming one rises into focus
+from 42% to 46%. Their ramps only touch for a fraction of a second, so a slot is
+never two legible marks superimposed, and the six slots never repeat a brand.
+`prefers-reduced-motion` stops the swap and shows all six slots at once.
 
-Lockups scale in `cqw` units against `.rail-slot` (`container-type:
-inline-size`), so the wordmarks shrink with the column instead of overflowing at
-390px. Marks use Infisical's flattening filter (`saturate(0) contrast(0.62)
+Below 1024px the grid becomes a single line: `.logo-marquee` holds the six
+lockups twice and the track drifts left over 26s, wrapping seamlessly when the
+second copy reaches the start. The band is masked at both edges so marks fade
+rather than clip. Reduced motion stops the drift and leaves one static line.
+
+Lockups scale in `cqw` units against their slot (`container-type: inline-size`),
+so the wordmarks shrink with the column instead of overflowing at 390px. Marks use Infisical's flattening filter (`saturate(0) contrast(0.62)
 brightness(1.16)` plus `multiply`) and the band carries a feTurbulence
 `.grain-layer` at 50% overlay, which is what gives the SVGs and wordmarks their
 printed texture. The band exposes a single `sr-only` list of the six names; the
@@ -225,9 +228,10 @@ annual-accounts rows from one component:
 
 - `.feature` is a 4/8 grid (copy / stage); `.feature--reverse` swaps the order
   without changing the DOM order or the mobile stack.
-- Shared chrome: `.feature__meta` (eyebrow plus mono price), `.feature__title`
+- Shared chrome: `.feature__meta` (eyebrow only), `.feature__title`
   with the `.mark` band on the key phrase, `.feature__body`, a three-item
-  checklist and a `.link-arrow` CTA.
+  checklist and a `.link-arrow` CTA. The per-service “from £x per month” line
+  beside the eyebrow is gone; pricing is stated only on `/pricing`.
 - `.feature__stage` is a dark green, gritted mat: a diagonal gradient wash, a
   blueprint grid masked with a radial fade (`.feature__stage::after`) and a 24%
   `grain-layer--panel`. The `ServiceVisual` sits on it edge to edge — no dither
@@ -277,6 +281,19 @@ qualified team.” The trust line that used to sit under the buttons is gone. Th
 homepage headline runs plain, without the `.mark` band; the marker is kept for
 inner pages. The “New / MTD for Income Tax starts April 2026” pill above the
 headline is gone as well; the MTD check still lives on `/pricing#mtd`.
+
+Below 640px the hero becomes a compact two-line masthead: the headline drops to
+`clamp(1.3rem, 6.2vw, 1.85rem)`, which keeps “Accounting and Finance / solutions
+to your business” on two lines down to 320px. The two CTAs sit on one row at
+40px high, and the primary label shortens to “Book a call” through
+`.hero-cta__short` so both fit without wrapping. Feature copy tightens to 13.5px
+with smaller gaps.
+
+Dashboard density follows the container, not the viewport. Under 700px the hero
+console hides the spend/activity pair and shortens its chart; the service
+dashboards drop the quick-action row, recent-transactions table and side column
+under a 560px container, leaving the balance, KPIs and cashflow chart. The same
+`@container` rules therefore compact the dashboards on service pages too.
 
 ### Home page composition
 
@@ -432,6 +449,9 @@ Agent Vault rather than a generic dark band:
   — the exact value Infisical uses. It never turns brand green.
 - `.pixel-band` elements above and below dissolve the section into the page.
   `prefers-reduced-motion` holds the pulse, scan and status cycle still.
+- On phones the pipeline links shorten, the three supporting points use a
+  one-line `.vault-point__body--short` summary, and the section padding drops to
+  40px, so the whole block reads as one screen instead of two.
 
 ### Buttons
 

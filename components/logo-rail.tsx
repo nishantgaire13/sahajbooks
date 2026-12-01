@@ -7,10 +7,9 @@ import { StackLogo } from "./stack-logos";
  * scrolling. Each slot holds two layers and CSS alternates them on an 8s cycle
  * (half a period apart), so the row always shows one complete set of marks.
  *
- * Six slots fit on desktop; below 1024px the grid drops to three columns and
- * hides the second half of the slots, so the visible three cycle through the
- * whole set. Every slot fades to the brand three places along, which keeps the
- * visible set unique at every moment.
+ * Six slots fit across on desktop. Below 1024px the grid would need two rows,
+ * which reads as a stack rather than a rail, so the mobile layout is a single
+ * line instead: one continuous track that drifts left and wraps seamlessly.
  */
 export function LogoRail() {
   const half = Math.ceil(integrations.length / 2);
@@ -31,6 +30,20 @@ export function LogoRail() {
             </div>
           </div>
         ))}
+      </div>
+
+      <div className="logo-marquee" aria-hidden="true">
+        <div className="logo-marquee__track">
+          {[0, 1].map((group) => (
+            <div className="logo-marquee__group" key={group}>
+              {integrations.map((name) => (
+                <span className="logo-marquee__item" key={`${group}-${name}`}>
+                  <StackLogo name={name} decorative />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
 
       <p className="sr-only">

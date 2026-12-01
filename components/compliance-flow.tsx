@@ -37,16 +37,19 @@ const points = [
     icon: <LedgerIcon />,
     title: "Records kept current",
     body: "Bank feeds reconciled monthly and receipts chased, so every entry is coded before a return is even due.",
+    short: "Bank feeds reconciled and receipts chased every month.",
   },
   {
     icon: <ShieldCheckIcon />,
     title: "Reviewed by an ACCA team",
     body: "Each return is prepared, checked and signed off internally. Nothing goes to HMRC on a single pair of eyes.",
+    short: "Prepared, checked and signed off before anything is filed.",
   },
   {
     icon: <FiledIcon />,
     title: "Filed ahead of HMRC",
     body: "Submitted through MTD-compatible software with the HMRC receipt stored in your client folder for your records.",
+    short: "Filed through MTD with the HMRC receipt saved for you.",
   },
 ];
 
@@ -201,7 +204,10 @@ export function ComplianceFlow() {
                 </span>
                 <span className="vault-point__title">{point.title}</span>
               </div>
-              <p className="vault-point__body">{point.body}</p>
+              <p className="vault-point__body">
+                <span className="vault-point__body--long">{point.body}</span>
+                <span className="vault-point__body--short">{point.short}</span>
+              </p>
             </li>
           ))}
         </ul>

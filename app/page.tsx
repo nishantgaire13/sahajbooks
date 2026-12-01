@@ -50,10 +50,6 @@ function FeatureBlock({
           <p className="eyebrow">
             {service.number} — {service.category}
           </p>
-          <span className="feature__price">
-            from {service.price.amount ?? "fixed fee"}{" "}
-            {service.price.unit ?? ""}
-          </span>
         </div>
 
         <h3 className="feature__title">
@@ -154,9 +150,10 @@ export default function HomePage() {
               ACCA qualified team.
             </p>
 
-            <div className="btn-group mt-8 justify-center">
+            <div className="btn-group hero-actions mt-8 justify-center">
               <Link href="/contact" className="btn btn--primary btn--lg">
-                Book a free 15-min call
+                <span className="hero-cta__long">Book a free 15-min call</span>
+                <span className="hero-cta__short">Book a call</span>
               </Link>
               <Link href="/pricing" className="btn btn--secondary btn--lg">
                 See pricing
