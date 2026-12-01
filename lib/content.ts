@@ -40,7 +40,7 @@ export const services: Service[] = [
     summary:
       "Wages, PAYE, National Insurance and pension deductions calculated, with RTI filed to HMRC each pay period.",
     intro:
-      "We run your entire payroll from start to finish. Every period your employees receive accurate payslips and HMRC receives the right RTI submission on time. We track the deadlines, calculate every deduction and keep you compliant without you having to chase anything.",
+      "Payroll run end to end each period: accurate payslips, PAYE and National Insurance calculated, and RTI filed to HMRC on time.",
     price: {
       amount: "£100",
       unit: "per month + VAT",
@@ -73,7 +73,7 @@ export const services: Service[] = [
     summary:
       "Ledgers kept current all year, bank reconciled monthly, and MTD-compliant VAT returns filed quarterly.",
     intro:
-      "Disorganised books create problems at year end and make it impossible to know how your business is really performing. We maintain your financial records on an ongoing basis and file your quarterly VAT returns in full compliance with HMRC's Making Tax Digital requirements.",
+      "Books kept current all year, bank reconciled monthly, and MTD-compliant VAT returns filed every quarter, so year end is never a scramble.",
     price: {
       amount: "£100",
       unit: "per month + VAT",

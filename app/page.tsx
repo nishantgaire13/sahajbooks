@@ -337,7 +337,7 @@ export default function HomePage() {
       </section>
 
       {/* ================= PROCESS ================= */}
-      <section className="border-t border-line">
+      <section className="hidden border-t border-line md:block">
         <div className="shell section">
           <SectionHead
             eyebrow="How we work"

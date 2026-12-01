@@ -289,6 +289,11 @@ to your business” on two lines down to 320px. The two CTAs sit on one row at
 `.hero-cta__short` so both fit without wrapping. Feature copy tightens to 13.5px
 with smaller gaps.
 
+Phones also drop “How we work” (it stays from 768px up), swipe the customer
+stories as a snapped horizontal row, and stack the five “Also covered” services
+as compact icon / name / price rows with the descriptions hidden. Under 768px
+the logo marquee fits four marks in view and runs in 14s.
+
 Dashboard density follows the container, not the viewport. Under 700px the hero
 console hides the spend/activity pair and shortens its chart; the service
 dashboards always show just the balance, KPIs and cashflow chart, dropping the
@@ -297,26 +302,28 @@ quick-action row, recent-transactions table and side column. The same
 
 ### Home page composition
 
-Beyond the service blocks, `app/page.tsx` carries five sections:
+Beyond the service blocks, `app/page.tsx` carries four sections:
 
 - **Cover grid** — exactly five remaining services (CT600, year-end accounts,
   SA100, CIS and management accounts) as `.cover-card` links. Five across above
-  1100px, three across to 760px and two to 600px; each card lifts a green edge
-  and arrow on hover.
+  1100px, three across to 768px, then one compact row per service on phones;
+  each card lifts a green edge and arrow on hover.
 - **Bundle band** — `.bundle` is a dark, grain-lit link to `/pricing` with a
   moving glow and blueprint grid, priced at £150/mo.
 - **Customer stories** — `components/testimonials-grid.tsx` renders the nine
   stories as dashed cards in a 3/2/1-column grid that glides slowly upward on a
   46s loop. The set is duplicated inside `.tgrid__track` so the loop has no
   seam, and the band is masked at the top and bottom so cards fade in and out of
-  the moving window. Hovering the wall holds it still. Six stories carry a
-  portrait from `public/images/testimonials/`; the rest keep a mono initial
-  badge. An SVG `GridPattern` wash is masked into the top of each card and three
-  blurred radial ellipses sit behind the section. Reduced motion drops the loop
+  the moving window. Hovering the wall holds it still. Below 768px the wall
+  becomes a scroll-snapped horizontal row showing one card and a peek of the
+  next, with the duplicate set hidden. Six stories carry a portrait from
+  `public/images/testimonials/`; the rest keep a mono initial badge. An SVG
+  `GridPattern` wash is masked into the top of each card and three blurred
+  radial ellipses sit behind the section. Reduced motion stops the desktop loop
   and shows one static set.
 - **How we work** — `.steps` is a four-column journey with a travelling pulse
   on the connector. Each step gets its own hue through `--tone` / `--tone-soft`
-  (green, gold, lilac, blue), set from `STEP_TONES`.
+  (green, gold, lilac, blue), set from `STEP_TONES`. Hidden below 768px.
 
 ### Services index
 
@@ -442,9 +449,10 @@ Agent Vault rather than a generic dark band:
   — the exact value Infisical uses. It never turns brand green.
 - `.pixel-band` elements above and below dissolve the section into the page.
   `prefers-reduced-motion` holds the pulse, scan and status cycle still.
-- On phones the pipeline links shorten, the three supporting points use a
-  one-line `.vault-point__body--short` summary, and the section padding drops to
-  40px, so the whole block reads as one screen instead of two.
+- On phones the pipeline and the card's ledger rows are hidden, so the section
+  keeps one compact status card plus the three supporting points; those use a
+  one-line `.vault-point__body--short` summary and the section padding drops to
+  40px.
 
 ### Buttons
 
