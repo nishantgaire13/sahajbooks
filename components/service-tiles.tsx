@@ -1,15 +1,18 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 
 import { Icon } from "@/components/icons";
 import { services, type Service, type VisualKind } from "@/lib/content";
 
 /* -------------------------------------------------------------------------- */
-/*  Per-service preview data                                                  */
+/*  Per-service workspace preview                                             */
 /* -------------------------------------------------------------------------- */
 
 type Tone = "ok" | "wait" | "idle";
 
-type Tile = {
+type Preview = {
   window: string;
   status: string;
   tone: Tone;
@@ -18,10 +21,11 @@ type Tile = {
   secondary: { label: string; value: string; delta: string };
   bars: number[];
   rows: Array<{ name: string; amount: string; tone: Tone }>;
+  deadline: string;
 };
 
 /* Keyed by visual kind so TypeScript catches a missing service preview. */
-const TILES: Record<VisualKind, Tile> = {
+const PREVIEWS: Record<VisualKind, Preview> = {
   payroll: {
     window: "payroll / jul",
     cadence: "per month",
@@ -34,6 +38,7 @@ const TILES: Record<VisualKind, Tile> = {
       { name: "RTI to HMRC", amount: "On time", tone: "ok" },
       { name: "Pension", amount: "£642", tone: "ok" },
     ],
+    deadline: "RTI · 5 Sep",
   },
   vat: {
     window: "vat / q3",
@@ -47,6 +52,7 @@ const TILES: Record<VisualKind, Tile> = {
       { name: "Input VAT", amount: "£5,560", tone: "ok" },
       { name: "Payment", amount: "7 Aug", tone: "wait" },
     ],
+    deadline: "VAT · 7 Aug",
   },
   ct600: {
     window: "ct600 / fy25",
@@ -60,6 +66,7 @@ const TILES: Record<VisualKind, Tile> = {
       { name: "Capital allowances", amount: "£8,000", tone: "ok" },
       { name: "Payment due", amount: "1 Apr", tone: "wait" },
     ],
+    deadline: "CT600 · 1 Apr",
   },
   accounts: {
     window: "accounts / fy25",
@@ -73,6 +80,7 @@ const TILES: Record<VisualKind, Tile> = {
       { name: "Gross profit", amount: "£148,200", tone: "ok" },
       { name: "Companies House", amount: "12 Sep", tone: "ok" },
     ],
+    deadline: "Accounts · 12 Sep",
   },
   sa100: {
     window: "sa100 / 2025",
@@ -86,6 +94,7 @@ const TILES: Record<VisualKind, Tile> = {
       { name: "Employment", amount: "£48,000", tone: "ok" },
       { name: "Rental income", amount: "£12,600", tone: "ok" },
     ],
+    deadline: "SA100 · 31 Jan",
   },
   cis: {
     window: "cis / aug",
@@ -99,6 +108,7 @@ const TILES: Record<VisualKind, Tile> = {
       { name: "Gross status", amount: "4 subs", tone: "ok" },
       { name: "Return due", amount: "19 Aug", tone: "wait" },
     ],
+    deadline: "CIS · 19 Aug",
   },
   management: {
     window: "reports / q2",
@@ -112,185 +122,175 @@ const TILES: Record<VisualKind, Tile> = {
       { name: "Cash at bank", amount: "£31,800", tone: "ok" },
       { name: "Prior quarter", amount: "+7.8%", tone: "ok" },
     ],
+    deadline: "Review · 30 Sep",
   },
 };
 
-const price = (service: Service) => service.price.amount ?? "Fixed fee";
+const amount = (service: Service) => service.price.amount ?? "Fixed fee";
+
+/* The repeat "+ VAT" is dropped here: the note below the list covers it once. */
+const unit = (service: Service) =>
+  service.price.unit
+    ? service.price.unit.replace(" + VAT", "")
+    : "on quote";
+
+const spokenFee = (service: Service) =>
+  service.price.amount
+    ? `${service.price.amount} ${service.price.unit ?? ""}`.trim()
+    : "Fixed fee, quoted on scope";
 
 /* -------------------------------------------------------------------------- */
-/*  Tiles                                                                     */
+/*  Preview                                                                   */
 /* -------------------------------------------------------------------------- */
 
-function ServiceTile({ service }: { service: Service }) {
-  const tile = TILES[service.visual];
+function WorkspacePreview({ service }: { service: Service }) {
+  const preview = PREVIEWS[service.visual];
 
   return (
-    <Link
-      href={`/services/${service.slug}`}
-      className="svc-tile"
-      aria-label={`${service.name}. ${price(service)} ${tile.cadence} plus VAT.`}
-    >
-      <div className="svc-tile__screen" aria-hidden="true">
-        <div className="svc-tile__bar">
-          <span className="svc-tile__dots">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span className="svc-tile__path">{tile.window}</span>
-          <span className={`svc-tile__status is-${tile.tone}`}>
-            {tile.status}
-          </span>
-        </div>
+    <div className="svc-preview" aria-hidden="true">
+      <div className="svc-preview__head">
+        <span className="svc-preview__live">
+          <i />
+          Client workspace
+        </span>
+        <span className="svc-preview__hint">Hover a service</span>
+      </div>
 
-        <div className="svc-tile__canvas">
-          <div className="svc-tile__kpis">
-            <div className="svc-tile__kpi svc-tile__kpi--dark">
-              <span className="svc-tile__kpi-label">{tile.primary.label}</span>
-              <b className="svc-tile__kpi-value">{tile.primary.value}</b>
-              <span className="svc-tile__kpi-meta">{tile.primary.meta}</span>
+      <div className="svc-preview__frame">
+        <div className="svc-preview__body" key={service.slug}>
+          <div className="svc-preview__bar">
+            <span className="svc-preview__dots">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="svc-preview__path">{preview.window}</span>
+            <span className={`svc-preview__status is-${preview.tone}`}>
+              {preview.status}
+            </span>
+          </div>
+
+          <div className="svc-preview__metrics">
+            <div>
+              <span className="svc-preview__label">{preview.primary.label}</span>
+              <b className="svc-preview__value">{preview.primary.value}</b>
+              <span className="svc-preview__meta">{preview.primary.meta}</span>
             </div>
-            <div className="svc-tile__kpi">
-              <span className="svc-tile__kpi-label">{tile.secondary.label}</span>
-              <b className="svc-tile__kpi-value">{tile.secondary.value}</b>
-              <span className="svc-tile__delta">
-                <Icon name="up" size={7} strokeWidth={1.8} />
-                {tile.secondary.delta}
+            <div className="svc-preview__second">
+              <span className="svc-preview__label">{preview.secondary.label}</span>
+              <b className="svc-preview__second-value">
+                {preview.secondary.value}
+              </b>
+              <span className="svc-preview__delta">
+                <Icon name="up" size={8} strokeWidth={1.8} />
+                {preview.secondary.delta}
               </span>
             </div>
           </div>
 
-          <div className="svc-tile__trend">
-            <span className="svc-tile__trend-label">Last 10 periods</span>
-            <span className="svc-tile__trend-meta">vs. prior</span>
+          <div className="svc-preview__trend">
+            <span>Last 10 periods</span>
+            <span>vs. prior</span>
           </div>
-          <div className="svc-tile__spark">
-            {tile.bars.map((height, index) => (
+          <div className="svc-preview__bars">
+            {preview.bars.map((height, index) => (
               <i
                 key={index}
-                className={index === tile.bars.length - 1 ? "is-now" : undefined}
+                className={index === preview.bars.length - 1 ? "is-now" : undefined}
                 style={{ height: `${height}%` }}
               />
             ))}
           </div>
 
-          <div className="svc-tile__rows">
-            {tile.rows.map((row) => (
-              <div key={row.name} className="svc-tile__row">
-                <span className="svc-tile__row-name">
-                  <i className={`svc-tile__dot is-${row.tone}`} />
+          <div className="svc-preview__rows">
+            {preview.rows.map((row) => (
+              <div key={row.name} className="svc-preview__row">
+                <span className="svc-preview__row-name">
+                  <i className={`svc-preview__dot is-${row.tone}`} />
                   {row.name}
                 </span>
-                <b className="svc-tile__row-amount">{row.amount}</b>
+                <b className="svc-preview__row-value">{row.amount}</b>
               </div>
             ))}
           </div>
-        </div>
-      </div>
 
-      <div className="svc-tile__meta">
-        <div className="svc-tile__kicker">
-          <span className="svc-tile__cat">{service.category}</span>
-          <span className="svc-tile__num">{service.number}</span>
-        </div>
-        <h2 className="svc-tile__title">{service.name}</h2>
-        <p className="svc-tile__body">{service.tagline}</p>
-        <div className="svc-tile__foot">
-          <span className="svc-tile__price">
-            <b>{price(service)}</b>
-            <em>{tile.cadence} + VAT</em>
-          </span>
-          <span className="svc-tile__go" aria-hidden="true">
-            <Icon name="arrow" size={12} />
-          </span>
-        </div>
-      </div>
-    </Link>
-  );
-}
-
-const SCOPES = ["Payroll", "VAT & MTD", "CT600", "CIS"];
-
-function BespokeTile() {
-  return (
-    <Link
-      href="/contact"
-      className="svc-tile svc-tile--cta"
-      aria-label="Something bespoke — book a free 15-minute call."
-    >
-      <div className="svc-tile__screen svc-tile__screen--dark" aria-hidden="true">
-        <div className="svc-tile__bar svc-tile__bar--dark">
-          <span className="svc-tile__dots">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span className="svc-tile__path">bespoke / scope</span>
-          <span className="svc-tile__status is-ok">Quoted</span>
-        </div>
-
-        <div className="svc-tile__canvas">
-          <div className="svc-cta">
-            <div className="svc-cta__copy">
-              <span className="svc-cta__eyebrow">Scope builder</span>
-              <span className="svc-cta__title">Scoped in writing.</span>
-              <span className="svc-cta__body">
-                Larger payrolls, group structures or firm-to-firm work.
-              </span>
-              <span className="svc-cta__action">
-                Request a quote
-                <Icon name="arrow" size={8} strokeWidth={1.8} />
-              </span>
-            </div>
-            <div className="svc-cta__list">
-              {SCOPES.map((scope) => (
-                <span key={scope} className="svc-cta__item">
-                  <Icon name="check" size={8} strokeWidth={2} />
-                  {scope}
-                </span>
-              ))}
-            </div>
+          <div className="svc-preview__due">
+            <span>Next deadline</span>
+            <b>{preview.deadline}</b>
           </div>
         </div>
       </div>
-
-      <div className="svc-tile__meta">
-        <div className="svc-tile__kicker">
-          <span className="svc-tile__cat">Bespoke</span>
-          <span className="svc-tile__num">08</span>
-        </div>
-        <h2 className="svc-tile__title">Something bespoke?</h2>
-        <p className="svc-tile__body">
-          Tell us the deadline and the shape of the work. We quote in writing
-          before anything starts.
-        </p>
-        <div className="svc-tile__foot">
-          <span className="svc-tile__price">
-            <b>Book a free call</b>
-            <em>15 min</em>
-          </span>
-          <span className="svc-tile__go" aria-hidden="true">
-            <Icon name="arrow" size={12} />
-          </span>
-        </div>
-      </div>
-    </Link>
+    </div>
   );
 }
 
+/* -------------------------------------------------------------------------- */
+/*  Index                                                                     */
+/* -------------------------------------------------------------------------- */
+
 /**
- * The services index: one compact product window per service, in the same
- * light app palette the hero console and detail pages use. The grid is 3/2/1
- * columns and the bespoke tile spans two columns at desktop so the set closes
- * on a full row.
+ * The services index: one hairline row per service with the fee in place, and
+ * a workspace preview on desktop that follows the hovered row. Phones get the
+ * rows only, which keeps the section short and scannable instead of stacking
+ * eight miniature dashboards.
  */
 export function ServiceTiles() {
+  const [active, setActive] = useState(0);
+  const current = services[active] ?? services[0];
+
   return (
-    <div className="svc-tiles">
-      {services.map((service) => (
-        <ServiceTile key={service.slug} service={service} />
-      ))}
-      <BespokeTile />
+    <div className="svc-index">
+      <div className="svc-list">
+        {services.map((service, index) => (
+          <Link
+            key={service.slug}
+            href={`/services/${service.slug}`}
+            className={`svc-row${index === active ? " is-active" : ""}`}
+            onMouseEnter={() => setActive(index)}
+            onFocus={() => setActive(index)}
+            aria-label={`${service.name}. ${service.tagline} ${spokenFee(service)}.`}
+          >
+            <span className="svc-row__num">{service.number}</span>
+            <span className="svc-row__main">
+              <span className="svc-row__cat">{service.category}</span>
+              <span className="svc-row__name">{service.name}</span>
+              <span className="svc-row__tag">{service.tagline}</span>
+            </span>
+            <span className="svc-row__price">
+              <b>{amount(service)}</b>
+              <em>{unit(service)}</em>
+            </span>
+            <span className="svc-row__go" aria-hidden="true">
+              <Icon name="arrow" size={12} />
+            </span>
+          </Link>
+        ))}
+
+        <Link
+          href="/contact"
+          className="svc-row svc-row--bespoke"
+          aria-label="Something bespoke: larger payrolls, group structures or firm-to-firm work, quoted on scope."
+        >
+          <span className="svc-row__num">08</span>
+          <span className="svc-row__main">
+            <span className="svc-row__cat">Bespoke</span>
+            <span className="svc-row__name">Something bespoke</span>
+            <span className="svc-row__tag">
+              Larger payrolls, group structures or firm-to-firm work, scoped in
+              writing before anything starts.
+            </span>
+          </span>
+          <span className="svc-row__price">
+            <b>Quoted</b>
+            <em>on scope</em>
+          </span>
+          <span className="svc-row__go" aria-hidden="true">
+            <Icon name="arrow" size={12} />
+          </span>
+        </Link>
+      </div>
+
+      <WorkspacePreview service={current} />
     </div>
   );
 }

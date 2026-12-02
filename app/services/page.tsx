@@ -118,18 +118,18 @@ export default function ServicesPage() {
         </p>
       </PageHero>
 
-      {/* ---- dashboard tiles ---------------------------------------------- */}
+      {/* ---- service index ------------------------------------------------ */}
       <section className="relative">
-        <div className="shell pb-14 pt-12 lg:pb-16 lg:pt-14">
-          <div className="mx-auto max-w-[560px] text-center">
+        <div className="shell pb-14 pt-12 lg:pb-20 lg:pt-16">
+          <div className="max-w-[620px]">
             <p className="eyebrow">What we run</p>
             <h2 className="h2 mt-5">
-              Seven dashboards.{" "}
+              Seven services.{" "}
               <span className="mark">One deadline calendar.</span>
             </h2>
-            <p className="mt-4 text-[14.5px] leading-relaxed text-muted">
-              Every filing lives in the same client workspace, so nothing gets
-              re-keyed between services.
+            <p className="mt-4 max-w-[480px] text-[14.5px] leading-relaxed text-muted">
+              Pick the filing you need. Every service runs from the same
+              workspace, with one accountant and one calendar across all seven.
             </p>
           </div>
 
@@ -137,7 +137,7 @@ export default function ServicesPage() {
             <ServiceTiles />
           </div>
 
-          <p className="mono mt-8 text-center text-[10px] uppercase tracking-[0.1em] text-faint">
+          <p className="mono mt-8 text-[10px] uppercase tracking-[0.1em] text-faint">
             All fees exclude VAT · 20% is added to every invoice
           </p>
         </div>

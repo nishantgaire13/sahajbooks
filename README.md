@@ -35,7 +35,7 @@ Copy `.env.example` to `.env.local`.
 | Path | Notes |
 | --- | --- |
 | `/` | Homepage: hero console, services, compliance vault, cover grid, bundle band, testimonials, process. |
-| `/services` | Centred hero, seven service dashboard tiles plus a bespoke CTA, buying options. |
+| `/services` | Centred hero, seven-service editorial index with a live workspace preview, buying options. |
 | `/services/[slug]` | Seven detail pages (`payroll-rti`, `bookkeeping-vat`, `corporation-tax`, `year-end-accounts`, `self-assessment`, `cis-scheme`, `management-accounts`). |
 | `/pricing` | Three bundle plans with monthly/annual billing, individual fees and the MTD check folded away, FAQ. |
 | `/about` | Hero illustration, stats strip, "The work", four-step "How we work", closing call to action. |
@@ -329,20 +329,21 @@ Beyond the service blocks, `app/page.tsx` carries four sections:
 
 `app/services/page.tsx` uses the centred `PageHero` — breadcrumbs, eyebrow,
 headline, one body sentence, two buttons and a mono reassurance line — then
-hands the page to `components/service-tiles.tsx`. There is no directory table
-and no side panel.
+hands the page to `components/service-tiles.tsx`, a small client component.
 
-- `.svc-tiles` is a 3/2/1-column bento. Each of the seven services is a
-  `.svc-tile` card holding a compact product window: a three-dot chrome bar with
-  a workspace path and status chip, two KPI cards (the dark balance card plus a
-  light metric), a ten-bar trend strip and two ledger rows. The window keeps its
-  fixed light palette in both themes, like the hero console.
-- The eighth tile is a dark bespoke window with a scope checklist and a
-  “Request a quote” prompt. It spans two columns above 1024px so the run closes
-  on a full row; it is a single column at 2-up.
-- Cards lift 3px on hover, the arrow chip fills brand green, and all motion is
-  disabled under reduced motion. Every tile links to its detail page.
-- Below the grid, “How to buy” is a centred `SectionHead` over a hairline
+- The seven services are hairline `.svc-row` links in one editorial list: mono
+  number and category, service name, tagline and the fixed fee in place. The fee
+  unit (`per month`, `per year`, `per return`) is shown from 640px up; phones
+  keep the amount only so each row stays two lines.
+- From 1024px a `.svc-preview` window sits in the right column, sticky under the
+  header. Hovering or focusing a row swaps the preview to that service's
+  workspace: a chrome bar with path and status chip, primary and secondary
+  metric, a ten-bar trend and two ledger rows, closing on the next deadline.
+  The inner panel fades up when it changes; reduced motion removes the fade.
+  Below 1024px the preview is hidden and the list carries the section alone.
+- The list closes on an eighth, green-tinted row for bespoke work, which links
+  to `/contact` and quotes on scope.
+- Below the index, “How to buy” is a centred `SectionHead` over a hairline
   three-column `.svc-buy` band (single service, bundled plan, bespoke scope) and
   a link to `/pricing`; the homepage keeps the same pricing intent through the
   bundle band.
