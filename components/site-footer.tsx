@@ -21,61 +21,58 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-line bg-paper">
-      <div className="shell py-12 lg:py-16">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:grid-cols-12 lg:gap-x-8">
-          <div className="col-span-2 md:col-span-4 lg:col-span-4">
-            <Logo />
-            <p className="mt-4 max-w-[320px] text-[13px] leading-relaxed text-muted">
-              Clean books. Zero stress. UK accounting and compliance handled remotely
-              from Kathmandu by an ACCA qualified team.
-            </p>
+    <footer className="site-footer">
+      <div className="shell site-footer__top">
+        <div className="site-footer__brand">
+          <Logo />
+          <p className="site-footer__blurb">
+            UK accounting and compliance, run remotely by ACCA qualified
+            accountants.
+          </p>
 
-            <div className="mt-5 space-y-1.5 text-[13px]">
-              <a
-                href={`mailto:${site.email}`}
-                className="block w-fit link-quiet"
-              >
-                {site.email}
-              </a>
-              <a
-                href={`tel:${site.phoneHref}`}
-                className="block w-fit font-mono text-[12px] link-quiet"
-              >
-                {site.phoneDisplay}
-              </a>
-            </div>
-
-            <p className="mono-label mt-5">
-              {site.location} · {site.hours}
-            </p>
+          <div className="site-footer__contact">
+            <a href={`mailto:${site.email}`} className="site-footer__link">
+              {site.email}
+            </a>
+            <a
+              href={`tel:${site.phoneHref}`}
+              className="site-footer__link site-footer__link--phone"
+            >
+              {site.phoneDisplay}
+            </a>
           </div>
 
-          <div className="lg:col-span-3">
-            <h2 className="mono-label mb-3">Services</h2>
-            <ul className="space-y-2">
+          <p className="site-footer__meta">
+            {site.location} · {site.hours}
+          </p>
+        </div>
+
+        <nav className="site-footer__nav" aria-label="Footer">
+          <div className="site-footer__group site-footer__group--services">
+            <h2 className="site-footer__title">Services</h2>
+            <ul className="site-footer__list">
               {services.map((service) => (
                 <li key={service.slug}>
                   <Link
                     href={`/services/${service.slug}`}
-                    className="text-[13px] text-ink-2 transition-colors hover:text-brand-ink"
+                    className="site-footer__link"
                   >
                     {service.navLabel}
                   </Link>
                 </li>
               ))}
             </ul>
+            <Link href="/services" className="site-footer__all">
+              All services
+            </Link>
           </div>
 
-          <div className="lg:col-span-2">
-            <h2 className="mono-label mb-3">Company</h2>
-            <ul className="space-y-2">
+          <div className="site-footer__group">
+            <h2 className="site-footer__title">Company</h2>
+            <ul className="site-footer__list">
               {companyLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-[13px] text-ink-2 transition-colors hover:text-brand-ink"
-                  >
+                  <Link href={link.href} className="site-footer__link">
                     {link.label}
                   </Link>
                 </li>
@@ -83,15 +80,12 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div className="lg:col-span-2">
-            <h2 className="mono-label mb-3">Legal</h2>
-            <ul className="space-y-2">
+          <div className="site-footer__group">
+            <h2 className="site-footer__title">Legal</h2>
+            <ul className="site-footer__list">
               {legalLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-[13px] text-ink-2 transition-colors hover:text-brand-ink"
-                  >
+                  <Link href={link.href} className="site-footer__link">
                     {link.label}
                   </Link>
                 </li>
@@ -99,16 +93,16 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div className="col-span-2 md:col-span-4 lg:col-span-1">
-            <h2 className="mono-label mb-3">Social</h2>
-            <ul className="space-y-2">
+          <div className="site-footer__group">
+            <h2 className="site-footer__title">Social</h2>
+            <ul className="site-footer__list">
               {site.social.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer me"
-                    className="text-[13px] text-ink-2 transition-colors hover:text-brand-ink"
+                    className="site-footer__link"
                   >
                     {link.label}
                   </a>
@@ -116,39 +110,29 @@ export function SiteFooter() {
               ))}
             </ul>
           </div>
-        </div>
+        </nav>
       </div>
 
-      <div className="border-t border-line">
-        <div className="shell flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="mono text-[10px] uppercase tracking-[0.1em] text-faint">
+      <div className="site-footer__bottom">
+        <div className="shell site-footer__bottom-inner">
+          <p className="site-footer__fine">
             © {year} SahajBooks · All rights reserved
           </p>
-          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <li className="mono text-[10px] uppercase tracking-[0.1em] text-faint">
-              ACCA qualified
-            </li>
+          <ul className="site-footer__legal">
+            <li className="site-footer__fine">ACCA qualified</li>
             <li>
-              <Link
-                href="/privacy"
-                className="mono text-[10px] uppercase tracking-[0.1em] text-faint transition-colors hover:text-ink"
-              >
+              <Link href="/privacy" className="site-footer__fine-link">
                 Privacy
               </Link>
             </li>
             <li>
-              <Link
-                href="/terms"
-                className="mono text-[10px] uppercase tracking-[0.1em] text-faint transition-colors hover:text-ink"
-              >
+              <Link href="/terms" className="site-footer__fine-link">
                 Terms
               </Link>
             </li>
-            <li className="flex items-center gap-1.5">
-              <span className="inline-block h-1.5 w-1.5 bg-brand" aria-hidden="true" />
-              <span className="mono text-[10px] uppercase tracking-[0.1em] text-faint">
-                Accepting new clients
-              </span>
+            <li className="site-footer__status">
+              <span className="site-footer__dot" aria-hidden="true" />
+              Accepting new clients
             </li>
           </ul>
         </div>

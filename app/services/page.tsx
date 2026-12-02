@@ -35,7 +35,7 @@ const BUYING_OPTIONS = [
   {
     number: "01",
     title: "A single service",
-    body: "Take only what you need this quarter — payroll, VAT, or a one-off return — at that service's fixed price.",
+    body: "Payroll, VAT or a one-off return at its fixed price.",
     items: [
       "Fixed fee agreed upfront",
       "No minimum term",
@@ -46,7 +46,7 @@ const BUYING_OPTIONS = [
   {
     number: "02",
     title: "A bundled plan",
-    body: "Combine bookkeeping, VAT and payroll into one monthly invoice, at a lower combined rate than buying separately.",
+    body: "Bookkeeping, VAT and payroll on one monthly invoice.",
     items: [
       "Everything on one monthly invoice",
       "One deadline calendar across filings",
@@ -57,7 +57,7 @@ const BUYING_OPTIONS = [
   {
     number: "03",
     title: "Bespoke scope",
-    body: "Larger payrolls, group structures, CIS volume or firm-to-firm work, scoped and quoted before anything starts.",
+    body: "Larger payrolls and group structures, scoped and quoted first.",
     items: [
       "Written scope and fixed quote",
       "Named accountant and cover",
@@ -103,7 +103,7 @@ export default function ServicesPage() {
             <span className="mark">handled by one team.</span>
           </>
         }
-        body="Seven core services, priced individually or bundled into one monthly fee. Same accountant, same deadline calendar, same standard of work."
+        body="Seven services, priced individually or bundled into one monthly fee."
       >
         <div className="btn-group justify-center">
           <Link href="/pricing" className="btn btn--primary">
@@ -128,8 +128,8 @@ export default function ServicesPage() {
               <span className="mark">One deadline calendar.</span>
             </h2>
             <p className="mt-4 max-w-[480px] text-[14.5px] leading-relaxed text-muted">
-              Pick the filing you need. Every service runs from the same
-              workspace, with one accountant and one calendar across all seven.
+              Pick the filing you need. One accountant and one calendar across
+              all seven.
             </p>
           </div>
 
@@ -155,7 +155,7 @@ export default function ServicesPage() {
                 <span className="mark">take the whole stack.</span>
               </>
             }
-            body="Most clients start with the filings that hurt, then add the rest once the first quarter lands cleanly."
+            body="Start with the filings that hurt, then add the rest."
           />
 
           <div className="svc-buy">
@@ -187,11 +187,11 @@ export default function ServicesPage() {
       <CtaBand
         eyebrow="Not sure what you need?"
         title={<>Tell us the deadline, we will handle the rest.</>}
-        body="A 15-minute call with a qualified ACCA accountant is enough to map your filings and price the work. No pressure, no obligation."
+        body="A free 15-minute call maps your filings and prices the work."
         primaryLabel="Book a free 15-min call"
         secondaryHref="/services/payroll-rti"
         secondaryLabel="Start with payroll"
-        footnote="Reply within 24 hours · Fixed fees · No contracts"
+        footnote="24h reply · Fixed fees · No contracts"
       />
     </>
   );

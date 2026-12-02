@@ -8893,8 +8893,13 @@ html[data-theme="dark"] .contact-form-wrap::before {
 }
 
 @media (min-width: 768px) {
-  .contact-channels,
   .contact-next ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .contact-channels {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -10396,3 +10401,637 @@ html[data-theme="dark"] .enquiry__dots i:nth-child(3) {
   }
 }
 
+
+
+/* ==========================================================================
+   Footer
+   --------------------------------------------------------------------------
+   A compact four-group grid. Phones get a 2x2 layout: Services and Company on
+   the first row, Legal and Social on the second. The blurb and contact lines
+   stay short so the footer reads as a sign-off, not a second sitemap.
+   ========================================================================== */
+
+.site-footer {
+  border-top: 1px solid var(--color-line);
+  background: var(--color-paper);
+}
+
+.site-footer__top {
+  display: grid;
+  gap: 36px;
+  padding-block: 40px 44px;
+}
+
+.site-footer__brand {
+  max-width: 360px;
+}
+
+.site-footer__blurb {
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.site-footer__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 15px;
+}
+
+.site-footer__link {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-ink-2);
+  text-decoration: none;
+  transition: color 140ms ease;
+}
+
+.site-footer__link:hover {
+  color: var(--color-brand-ink);
+}
+
+.site-footer__link--phone {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+}
+
+.site-footer__meta {
+  margin-top: 13px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+.site-footer__nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 22px;
+}
+
+.site-footer__group {
+  min-width: 0;
+}
+
+.site-footer__title {
+  margin-bottom: 9px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+.site-footer__list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__all {
+  display: none;
+}
+
+.site-footer__bottom {
+  border-top: 1px solid var(--color-line);
+}
+
+.site-footer__bottom-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-block: 17px;
+}
+
+.site-footer__fine,
+.site-footer__fine-link {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+.site-footer__fine-link {
+  text-decoration: none;
+  transition: color 140ms ease;
+}
+
+.site-footer__fine-link:hover {
+  color: var(--color-ink);
+}
+
+.site-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 15px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+.site-footer__dot {
+  width: 5px;
+  height: 5px;
+  flex: none;
+  background: var(--color-brand);
+}
+
+@media (min-width: 768px) {
+  .site-footer__top {
+    gap: 40px;
+    padding-block: 48px;
+  }
+
+  .site-footer__nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .site-footer__bottom-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-footer__top {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 2.65fr);
+    gap: 64px;
+    padding-block: 64px;
+  }
+}
+
+
+/* ==========================================================================
+   Mobile polish
+   --------------------------------------------------------------------------
+   Phones keep the same voice and structure, with shorter copy, real whitespace
+   and denser cards. Nothing here changes the desktop composition.
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  .section {
+    padding-block: 48px;
+  }
+
+  .section-tight {
+    padding-block: 34px;
+  }
+
+  .h2,
+  .h-section,
+  .h-page,
+  .about-hero__title {
+    text-wrap: balance;
+  }
+
+  /* ---- shared hero and CTA --------------------------------------------- */
+  .page-hero__inner {
+    gap: 26px;
+    padding-top: 28px;
+    padding-bottom: 38px;
+  }
+
+  .page-hero__inner .lead,
+  .about-hero__lead {
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .page-hero .art--hero,
+  .about-hero .art--hero {
+    max-width: 300px;
+  }
+
+  .cta-band .shell {
+    padding-block: 48px;
+  }
+
+  .cta-band .h-page {
+    margin-top: 14px;
+    font-size: clamp(1.7rem, 7vw, 2rem);
+    line-height: 1.1;
+  }
+
+  .cta-band p {
+    font-size: 14px;
+  }
+
+  .cta-band .btn-group {
+    gap: 10px;
+    margin-top: 26px;
+  }
+
+  /* ---- about ----------------------------------------------------------- */
+  .about-hero__inner {
+    gap: 26px;
+    padding-block: 28px 38px;
+  }
+
+  .about-hero__meta {
+    margin-top: 14px;
+    font-size: 9px;
+  }
+
+  .about-hero .btn-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .about-hero .btn-group .btn {
+    width: 100%;
+  }
+
+  .about-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-facts__cell {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .about-facts__cell:nth-child(odd) {
+    border-right: 1px solid var(--color-line);
+  }
+
+  .about-facts__cell:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .about-facts__cell > div {
+    padding: 18px 12px 20px;
+  }
+
+  .about-facts .stat-num {
+    font-size: 1.75rem;
+  }
+
+  .about-facts__cell > div > p:nth-child(2) {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .about-facts__cell > div > p:nth-child(3) {
+    display: none;
+  }
+
+  .about-columns {
+    gap: 24px;
+  }
+
+  .about-columns__lead {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .about-rows__row {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px 0;
+  }
+
+  .about-rows h3 {
+    font-size: 14.5px;
+  }
+
+  .about-rows__row p {
+    margin-top: 5px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .art--aside {
+    display: none;
+  }
+
+  /* ---- contact --------------------------------------------------------- */
+  .contact-channels {
+    gap: 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .contact-channel {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) 16px;
+    grid-template-areas:
+      "icon label arrow"
+      "icon value arrow";
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 2px;
+    padding: 14px 2px;
+    border: 0;
+    border-bottom: 1px solid var(--color-line);
+    background: transparent;
+  }
+
+  a.contact-channel:hover {
+    transform: none;
+    background: transparent;
+  }
+
+  .contact-channel__icon {
+    grid-area: icon;
+    width: 34px;
+    height: 34px;
+    margin-bottom: 0;
+  }
+
+  .contact-channel__label {
+    grid-area: label;
+    align-self: end;
+    font-size: 8.5px;
+  }
+
+  .contact-channel b {
+    grid-area: value;
+    align-self: start;
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .contact-channel em {
+    display: none;
+  }
+
+  .contact-channel__arrow {
+    position: static;
+    grid-area: arrow;
+    font-size: 13px;
+    text-align: right;
+  }
+
+  .contact-form-wrap {
+    margin-top: 30px;
+  }
+
+  .enquiry__main {
+    padding: 18px;
+  }
+
+  .enquiry__head h3 {
+    margin-top: 6px;
+  }
+
+  .enquiry__head > p:last-child,
+  .enquiry__panel-head p {
+    display: none;
+  }
+
+  .enquiry__panel {
+    margin-top: 20px;
+    padding-top: 18px;
+  }
+
+  .enquiry__panel-head {
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .enquiry__grid {
+    gap: 12px;
+  }
+
+  .enquiry .field {
+    min-height: 44px;
+  }
+
+  .enquiry__consent {
+    margin-top: 16px;
+  }
+
+  .enquiry__foot {
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 16px;
+  }
+
+  .enquiry__foot .btn {
+    width: 100%;
+  }
+
+  .enquiry__foot p {
+    font-size: 8.5px;
+  }
+
+  .contact-legal {
+    margin-top: 12px;
+    font-size: 11.5px;
+    line-height: 1.55;
+  }
+
+  .contact-next {
+    margin-top: 32px;
+    padding-top: 22px;
+  }
+
+  .contact-next ol {
+    margin-top: 18px;
+  }
+
+  .contact-next li {
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .contact-next li p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* ---- pricing --------------------------------------------------------- */
+  .price-plans__grid {
+    margin-top: 4px;
+  }
+
+  .price-plan {
+    padding: 22px 18px 20px;
+  }
+
+  .price-plan__price {
+    margin-top: 16px;
+  }
+
+  .price-plan__amount {
+    font-size: 2.4rem;
+  }
+
+  .price-plan__audience {
+    margin-top: 12px;
+    min-height: 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .price-plan__features {
+    gap: 7px;
+    margin-top: 14px;
+    padding-top: 14px;
+  }
+
+  .price-plan__features li {
+    font-size: 13px;
+  }
+
+  .price-plan__cta {
+    margin-top: 18px;
+  }
+
+  .price-plan__fine {
+    margin-top: 9px;
+  }
+
+  .price-split {
+    gap: 22px;
+  }
+
+  .price-split__lead {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .price-included li {
+    padding: 11px 0;
+    font-size: 13px;
+  }
+
+  .price-fold > summary {
+    padding: 18px 0;
+  }
+
+  .price-fold > summary span {
+    font-size: 16px;
+  }
+
+  .pricing-faq__item > summary {
+    padding: 15px 0;
+    font-size: 13.5px;
+  }
+
+  .pricing-faq__item > p {
+    padding-bottom: 16px;
+  }
+
+  /* ---- homepage -------------------------------------------------------- */
+  .service-intro__body {
+    margin-top: 18px;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+
+  .service-intro__actions {
+    margin-top: 18px;
+  }
+
+  .bundle__body {
+    display: none;
+  }
+
+  .bundle {
+    gap: 14px;
+  }
+
+  /* Keep the footer grid balanced: four service links plus the index. */
+  .site-footer__group--services .site-footer__list li:nth-child(n + 5) {
+    display: none;
+  }
+
+  .site-footer__all {
+    display: inline-block;
+    margin-top: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-brand-ink);
+    text-decoration: none;
+  }
+}
+
+/* Tablets below the three-card breakpoint keep the compact channel rows. */
+@media (min-width: 768px) and (max-width: 899px) {
+  .contact-channels {
+    gap: 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .contact-channel {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) 18px;
+    grid-template-areas:
+      "icon label arrow"
+      "icon value arrow";
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 2px;
+    padding: 15px 4px;
+    border: 0;
+    border-bottom: 1px solid var(--color-line);
+    background: transparent;
+  }
+
+  a.contact-channel:hover {
+    transform: none;
+    background: transparent;
+  }
+
+  .contact-channel__icon {
+    grid-area: icon;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 0;
+  }
+
+  .contact-channel__label {
+    grid-area: label;
+    align-self: end;
+    font-size: 8.5px;
+  }
+
+  .contact-channel b {
+    grid-area: value;
+    align-self: start;
+    font-size: 15px;
+    line-height: 1.25;
+  }
+
+  .contact-channel em {
+    display: none;
+  }
+
+  .contact-channel__arrow {
+    position: static;
+    grid-area: arrow;
+    font-size: 13px;
+    text-align: right;
+  }
+}

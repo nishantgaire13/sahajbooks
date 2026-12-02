@@ -83,7 +83,7 @@ export function PageHero({
       )}
 
       <div
-        className={`shell relative z-10 ${
+        className={`shell page-hero__inner relative z-10 ${
           centered
             ? field
               ? "flex min-h-[400px] flex-col justify-center pb-16 pt-14 lg:min-h-[552px] lg:pb-20 lg:pt-20"

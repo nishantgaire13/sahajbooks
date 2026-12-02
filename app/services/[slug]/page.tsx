@@ -225,7 +225,7 @@ export default async function ServicePage({
                 <span className="mark">filed with HMRC.</span>
               </>
             }
-            body="The same four-step rhythm runs behind every service we deliver, so nothing depends on someone remembering a deadline."
+            body="The same four steps run behind every service, so no deadline depends on memory."
           />
 
           <ol className="mt-10 grid gap-px border border-dark-line bg-dark-line sm:grid-cols-2 lg:grid-cols-4">
@@ -345,7 +345,7 @@ export default async function ServicePage({
         primaryLabel="Book a free 15-min call"
         secondaryHref="/pricing"
         secondaryLabel="See pricing"
-        footnote="ACCA qualified team · No contracts · Reply within 24 hours"
+        footnote="ACCA qualified · No contract"
       />
     </>
   );

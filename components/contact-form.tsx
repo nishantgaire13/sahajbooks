@@ -368,8 +368,7 @@ export function ContactForm({
                 aria-invalid={fieldErrors.consent ? "true" : undefined}
               />
               <span>
-                I agree to be contacted about this enquiry. Details are handled
-                in line with the{" "}
+                I agree to be contacted about this enquiry. See our{" "}
                 <a href="/privacy" className="enquiry__link">
                   privacy policy
                 </a>

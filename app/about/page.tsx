@@ -8,7 +8,6 @@ import { JsonLd } from "@/components/json-ld";
 import { StatCell } from "@/components/ui";
 import { process, stats } from "@/lib/content";
 import { breadcrumbSchema } from "@/lib/schema";
-import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About: ACCA qualified, UK focused",
@@ -34,15 +33,15 @@ export const metadata: Metadata = {
 const WORK = [
   {
     title: "On UK software",
-    body: "Xero, QuickBooks and HMRC-recognised tools: the same ledgers a UK firm would keep.",
+    body: "Xero, QuickBooks and HMRC-recognised tools.",
   },
   {
     title: "To UK standards",
-    body: "FRS 105 and FRS 102 accounts, Making Tax Digital, CIS and RTI, filed exactly as HMRC expects.",
+    body: "FRS 105, FRS 102, MTD, CIS and RTI, filed as HMRC expects.",
   },
   {
     title: "Against UK deadlines",
-    body: "A tracked calendar for every filing. One qualified accountant prepares, a second reviews.",
+    body: "A tracked calendar for every filing. One prepares, one reviews.",
   },
 ];
 
@@ -73,8 +72,8 @@ export default function AboutPage() {
 
             <p className="about-hero__lead">
               ACCA qualified accountants in Kathmandu, working only with UK
-              businesses. Payroll, VAT, corporation tax and year-end accounts,
-              delivered remotely without the city-firm overhead.
+              businesses. Payroll, VAT, tax and accounts, without the city-firm
+              overhead.
             </p>
 
             <p className="about-hero__meta mono">
@@ -132,9 +131,8 @@ export default function AboutPage() {
               Where the work actually <span className="mark">happens.</span>
             </h2>
             <p className="about-columns__lead">
-              UK companies file with HMRC and Companies House. Where the
-              accountant sits is not a compliance issue. The standard of the
-              accounts is.
+              HMRC and Companies House care about the standard of the accounts,
+              not where the accountant sits.
             </p>
           </div>
 
@@ -167,8 +165,7 @@ export default function AboutPage() {
               <span className="mark">in four steps.</span>
             </h2>
             <p className="about-columns__lead">
-              The same rhythm runs behind every client, every quarter. Nothing
-              sits in an inbox waiting for someone to remember it.
+              One rhythm behind every client. Nothing waits in an inbox.
             </p>
 
             <Illustration
@@ -204,11 +201,11 @@ export default function AboutPage() {
             <span className="whitespace-nowrap">off your plate.</span>
           </>
         }
-        body={`Start with a free 15-minute call with a qualified ACCA accountant. No pressure, no obligation. Reach us at ${site.email}.`}
+        body="Start with a free 15-minute call. No pressure, no obligation."
         primaryLabel="Book your free call"
         secondaryHref="/pricing"
         secondaryLabel="See pricing"
-        footnote="Reply within 24 hours · Mon–Fri, 9am–5pm GMT"
+        footnote="24h reply · Mon–Fri, 9–5 GMT"
       />
     </>
   );

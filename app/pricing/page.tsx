@@ -93,8 +93,8 @@ export default function PricingPage() {
                 <span className="mark">whole relationship.</span>
               </h2>
               <p className="price-split__lead">
-                A fixed monthly fee covers the relationship, not just the
-                filing. Every plan carries the same standard of care.
+                One fixed fee covers the whole relationship, not just the
+                filing.
               </p>
             </div>
 
@@ -118,8 +118,8 @@ export default function PricingPage() {
               One job, <span className="mark">quoted plainly.</span>
             </h2>
             <p className="price-split__lead">
-              Not ready for a bundle? Every service is available on its own, at
-              the same fixed monthly rate.
+              Every service is also available on its own, at the same fixed
+              rate.
             </p>
           </div>
 
@@ -192,8 +192,8 @@ export default function PricingPage() {
               Before you <span className="mark">commit.</span>
             </h2>
             <p className="price-split__lead">
-              Still unsure? A 15-minute call costs nothing and usually answers
-              more than a page of FAQs.
+              Still unsure? A free 15-minute call usually answers more than a
+              page of FAQs.
             </p>
             <Link href="/contact" className="btn btn--outline btn--sm mt-6">
               Ask us directly
@@ -228,14 +228,14 @@ export default function PricingPage() {
         eyebrow="Need a custom plan?"
         title={
           <>
-            Larger payroll, group structure, or firm-to-firm work?
+            Larger payroll or group structure?
           </>
         }
-        body="We scope non-standard engagements in writing and quote a fixed fee before anything starts. Tell us the shape of the work and we will come back with a number."
+        body="We scope larger work in writing and quote a fixed fee before anything starts."
         primaryLabel="Get a custom quote"
         secondaryHref="/services"
         secondaryLabel="Browse services"
-        footnote="Fixed quote · No obligation · Reply within 24 hours"
+        footnote="Fixed quote · No obligation"
       />
     </>
   );

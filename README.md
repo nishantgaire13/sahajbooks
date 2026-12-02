@@ -357,9 +357,11 @@ the three mastheads is centred.
 - **Pricing** (`components/pricing-plans.tsx`) shows three bundles and nothing
   else above the fold. The hero passes the card-swipe drawing as a `visual`, the
   same slot About and Contact use, and the Questions aside carries the Franklin
-  collage. A monthly/annual switch changes every figure; annual is ten months of
-  the monthly rate (`monthly * 10 / 12`, rounded), so the yearly total is always
-  two months free. Motion is CSS-only, no animation dependency:
+  collage. On phones the plan padding, price and feature rhythm tighten, and the
+  Franklin collage is hidden so the FAQ closes the page cleanly. A monthly/annual
+  switch changes every figure; annual is ten months of the monthly rate
+  (`monthly * 10 / 12`, rounded), so the yearly total is always two months free.
+  Motion is CSS-only, no animation dependency:
   - `IntersectionObserver` adds `.is-in` once the grid enters the viewport.
   - Cards rise and fade with a 95ms stagger (`--i`); above 1024px the outer two
     sit back in perspective (`rotateY`, `scale .94`) and the popular card lifts
@@ -373,7 +375,9 @@ the three mastheads is centred.
 - **About** keeps five blocks: the hero with the card-to-phone drawing, a stats
   strip, "The work" as a hairline numbered list, "How we work" as four steps
   beside the cube drawing, and the closing call to action. It is deliberately
-  short: no promises grid, no testimonial cards, no ASCII art.
+  short: no promises grid, no testimonial cards, no ASCII art. On phones the
+  stats become a 2x2 grid with the detail lines removed, the hero buttons stack
+  full width, and the cube drawing is hidden so the four steps carry the section.
 - **Contact** passes the keyboard drawing as the hero `visual`, so the copy and
   the illustration sit side by side above 1024px and stack below it. The neon set
   carries its own contrast, so every placement sets `wash={false}` and never gets
@@ -381,7 +385,36 @@ the three mastheads is centred.
   window: a dark top bar with status (`Draft`, `Sending`, `Received`, `Action
   needed`), a pale green left rail with numbered steps, and two numbered panels
   for details and scope. Selects use a custom hairline chevron instead of the
-  browser arrow.
+  browser arrow. Below 900px the channel cards become one bordered list of
+  compact icon rows, their notes are hidden, and the form drops its helper lines
+  so the fields and send button carry the block.
+
+### Mobile layout
+
+The phone pass is a deliberate second composition, not a squeezed desktop. It
+lives at the end of `app/globals.css` under `Mobile polish`, so the desktop rules
+stay untouched.
+
+- Section padding opens to 48px, page-hero copy drops to 15px with a 1.55
+  line-height, and CTA bands use a 48px pad with a 26px gap before the buttons.
+  Every heading gets `text-wrap: balance`.
+- Shared copy is shorter rather than hidden, so phones and desktop read the same
+  sentence: service intros, process steps, bundle audiences, plan inclusions and
+  the closing calls to action are all one or two lines.
+- Buttons never share an edge. The hero keeps its two CTAs side by side, while
+  About, service and CTA groups stack full width with a 10px gap.
+- About stats are a 2x2 grid at roughly 90px per cell, with 12px labels and no
+  detail line. Work and step rows compress to 16px of vertical padding.
+- Contact channels are hairline rows from 320px to 899px, then three cards from
+  900px. The enquiry form sends full width and hides its explanatory sub-lines on
+  phones.
+- Pricing cards reduce padding and margins, and FAQ rows settle at 15px of
+  vertical padding. Both `<details>` folds stay closed on load.
+- The footer (`components/site-footer.tsx`) is a short brand block over a 2x2
+  link grid: Services and Company on row one, Legal and Social on row two. Four
+  columns return at 768px and the brand sits beside the links at 1024px. The
+  closing bar keeps the copyright, ACCA line, privacy, terms and new-client
+  status.
 
 
 ### Service dashboard

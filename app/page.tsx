@@ -192,9 +192,8 @@ export default function HomePage() {
 
           <div className="shell">
             <p className="service-intro__body">
-              Everything your business needs to stay on the right side of HMRC,
-              under one fixed monthly engagement. No hand-offs, no hidden fees,
-              no surprises on the invoice.
+              Payroll, VAT, accounts and tax under one fixed monthly fee. One
+              team, one calendar, no surprises.
             </p>
             <div className="service-intro__actions">
               <Link href="/services" className="btn btn--primary btn--lg">
@@ -293,8 +292,8 @@ export default function HomePage() {
                 All seven services, one monthly plan.
               </span>
               <span className="bundle__body">
-                Books, payroll, VAT, CT600, year-end, self-assessment and CIS
-                under a single engagement, at a lower combined rate.
+                Books, payroll, VAT, tax and accounts under one engagement, at a
+                lower combined rate.
               </span>
             </span>
             <span className="bundle__side">
@@ -327,7 +326,7 @@ export default function HomePage() {
                 <span className="mark">working with us.</span>
               </>
             }
-            body="UK businesses trust SahajBooks to handle their compliance cleanly and on time."
+            body="UK businesses trust us to keep compliance clean and on time."
           />
 
           <div className="stories__grid">
@@ -382,8 +381,8 @@ export default function HomePage() {
             Clean books. <span className="whitespace-nowrap">Zero stress.</span>
           </>
         }
-        body="Join UK businesses already working with SahajBooks. A free 15-minute call with a qualified ACCA accountant, no pressure and no obligation."
-        footnote="No contract required · ACCA qualified team · Reply within 24 hours"
+        body="Book a free 15-minute call with a qualified ACCA accountant. No pressure, no obligation."
+        footnote="No contract · ACCA qualified"
       />
     </>
   );

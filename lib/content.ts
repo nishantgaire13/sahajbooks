@@ -38,9 +38,9 @@ export const services: Service[] = [
     number: "01",
     tagline: "Your team paid correctly, every pay period.",
     summary:
-      "Wages, PAYE, National Insurance and pension deductions calculated, with RTI filed to HMRC each pay period.",
+      "Wages, PAYE, National Insurance and pension deductions, with RTI filed to HMRC each pay period.",
     intro:
-      "Payroll run end to end each period: accurate payslips, PAYE and National Insurance calculated, and RTI filed to HMRC on time.",
+      "Payslips, PAYE and pension deductions sorted, with RTI filed to HMRC every pay period.",
     price: {
       amount: "£100",
       unit: "per month + VAT",
@@ -71,9 +71,9 @@ export const services: Service[] = [
     number: "02",
     tagline: "Accurate records. VAT filed every quarter without the scramble.",
     summary:
-      "Ledgers kept current all year, bank reconciled monthly, and MTD-compliant VAT returns filed quarterly.",
+      "Ledgers kept current and MTD-compliant VAT returns filed every quarter.",
     intro:
-      "Books kept current all year, bank reconciled monthly, and MTD-compliant VAT returns filed every quarter, so year end is never a scramble.",
+      "Books kept current and VAT returns filed every quarter, so year end is never a scramble.",
     price: {
       amount: "£100",
       unit: "per month + VAT",
@@ -103,9 +103,9 @@ export const services: Service[] = [
     number: "03",
     tagline: "Every allowance claimed. Every deadline beaten.",
     summary:
-      "CT600 prepared with every allowable deduction and relief identified, then filed with HMRC well inside the nine-month window.",
+      "CT600 prepared with every allowable deduction and relief, filed well inside the nine-month window.",
     intro:
-      "Filing a CT600 is more than entering numbers from your accounts. We review the figures carefully, identify every allowable deduction and relief you are entitled to, calculate your liability precisely, and submit to HMRC well before your deadline.",
+      "Every allowable deduction and relief identified, your liability calculated, and the CT600 filed well before the deadline.",
     price: {
       amount: "£350",
       unit: "per year + VAT",
@@ -136,9 +136,9 @@ export const services: Service[] = [
     number: "04",
     tagline: "Prepared, signed and filed with Companies House.",
     summary:
-      "Statutory financial statements prepared under FRS 105 or FRS 102, with director sign-off coordinated and filed on time.",
+      "Statutory accounts prepared under FRS 105 or FRS 102, signed off and filed on time.",
     intro:
-      "Statutory accounts are a legal requirement for every UK limited company. We prepare them to the correct accounting standard for your company size, coordinate director sign-off, and file with Companies House and HMRC alongside your corporation tax return.",
+      "FRS 105 or FRS 102 accounts prepared, signed by the director, and filed with Companies House and HMRC.",
     price: {
       amount: "£350",
       unit: "per year + VAT",
@@ -169,9 +169,9 @@ export const services: Service[] = [
     number: "05",
     tagline: "Your personal tax return, filed well before January.",
     summary:
-      "Full SA100 preparation for sole traders, directors and landlords, with every income source reconciled and filed early.",
+      "Full SA100 preparation for sole traders, directors and landlords, filed early.",
     intro:
-      "Self Assessment is stressful when you leave it late. Whether you are a sole trader, a director drawing dividends, a landlord, or someone with several income streams, we handle the full return from collecting your information to filing with HMRC.",
+      "Sole trader, director or landlord, we prepare the full return and file it with HMRC before 31 January.",
     price: {
       amount: "£200",
       unit: "per return + VAT",
@@ -203,9 +203,9 @@ export const services: Service[] = [
     number: "06",
     tagline: "Monthly CIS returns, verified subcontractors, no penalties.",
     summary:
-      "Registration, verification, deduction rates and monthly returns handled end to end for contractors and subcontractors.",
+      "Registration, verification, deduction rates and monthly returns, handled end to end.",
     intro:
-      "CIS has strict monthly obligations and the penalties for getting it wrong are significant. We handle the full cycle, from verifying subcontractors and applying the right deduction rates to filing monthly returns and issuing the statements your subcontractors need.",
+      "Verification, deduction rates and monthly returns, plus the statements your subcontractors need.",
     price: {
       amount: null,
       unit: null,
@@ -236,9 +236,9 @@ export const services: Service[] = [
     number: "07",
     tagline: "A clear financial picture, every three months.",
     summary:
-      "A quarterly pack covering profit and loss, cash position and the indicators that actually drive decisions.",
+      "A quarterly pack covering profit, cash and the indicators that drive decisions.",
     intro:
-      "Annual accounts tell you what happened a year ago. Management accounts tell you what is happening now. We produce a clean quarterly pack covering profit, cash position and key financial indicators so you can make decisions based on current numbers.",
+      "Annual accounts look back. A quarterly pack shows profit, cash and key indicators now, so decisions use current numbers.",
     price: {
       amount: null,
       unit: null,
@@ -337,7 +337,7 @@ export const bundles = [
     name: "Starter",
     amount: "£150",
     unit: "/mo + VAT",
-    audience: "Sole traders and small businesses needing core compliance.",
+    audience: "Sole traders and small businesses.",
     features: ["Bookkeeping", "VAT Returns (MTD)"],
     popular: false,
     cta: "Start with Starter",
@@ -346,7 +346,7 @@ export const bundles = [
     name: "Growth",
     amount: "£279",
     unit: "/mo + VAT",
-    audience: "Limited companies needing full compliance under one roof.",
+    audience: "Limited companies needing it all.",
     features: [
       "Bookkeeping",
       "VAT Returns (MTD)",
@@ -360,7 +360,7 @@ export const bundles = [
     name: "Scale",
     amount: "£429",
     unit: "/mo + VAT",
-    audience: "Growing businesses needing every service covered.",
+    audience: "Growing businesses with every filing.",
     features: [
       "Bookkeeping",
       "VAT Returns (MTD)",
@@ -375,12 +375,12 @@ export const bundles = [
 ] as const;
 
 export const includedWithEveryPlan = [
-  "Free 15-minute consultation with a qualified ACCA accountant",
+  "Free 15-minute call with an ACCA accountant",
   "A named accountant who knows your business",
-  "A tracked deadline calendar for every filing",
+  "One tracked calendar for every filing",
   "A reply within one working day",
-  "Fixed fees, agreed before any work begins",
-  "Month-to-month terms with no lock-in",
+  "Fixed fees agreed upfront",
+  "Month to month, no lock-in",
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -391,22 +391,22 @@ export const stats = [
   {
     value: "50+",
     label: "UK businesses supported",
-    detail: "Across payroll, VAT and tax",
+    detail: "Payroll, VAT and tax",
   },
   {
     value: "99%",
     label: "On-time filing rate",
-    detail: "Across all HMRC submissions",
+    detail: "All HMRC submissions",
   },
   {
     value: "40–60%",
     label: "Below UK market rates",
-    detail: "Average saving versus local firms",
+    detail: "Versus local UK firms",
   },
   {
     value: "7",
     label: "Core services",
-    detail: "Under one monthly engagement",
+    detail: "One monthly fee",
   },
 ] as const;
 
@@ -490,22 +490,22 @@ export const process = [
   {
     step: "01",
     title: "We get to know your books",
-    body: "A short onboarding call to understand your business, your software and the deadlines on your horizon.",
+    body: "A short call to learn your business, software and deadlines.",
   },
   {
     step: "02",
     title: "We organise everything",
-    body: "Bank feeds reconciled, receipts captured and ledgers tidied so the numbers always reflect reality.",
+    body: "Bank feeds reconciled and ledgers tidied, so the numbers stay current.",
   },
   {
     step: "03",
     title: "We file with HMRC",
-    body: "VAT, payroll, corporation tax and year-end accounts submitted accurately, well ahead of every deadline.",
+    body: "VAT, payroll, corporation tax and accounts filed ahead of every deadline.",
   },
   {
     step: "04",
     title: "We report back clearly",
-    body: "Plain English summaries each period so you always know where your business stands financially.",
+    body: "Plain English summaries, so you always know where you stand.",
   },
 ] as const;
 

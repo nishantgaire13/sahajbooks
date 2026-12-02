@@ -94,7 +94,7 @@ export default async function ContactPage({
             <span className="mark">off your desk.</span>
           </>
         }
-        body="Tell us what you need. A qualified ACCA accountant replies within one working day, with no call centres in between."
+        body="Tell us what you need. A qualified ACCA accountant replies within one working day."
         visual={
           <Illustration
             className="art--hero"
@@ -166,7 +166,7 @@ export default async function ContactPage({
             <p className="contact-legal">
               By sending this form you agree to our{" "}
               <Link href="/terms" className="link-quiet">
-                terms of service
+                terms
               </Link>{" "}
               and{" "}
               <Link href="/privacy" className="link-quiet">
@@ -180,9 +180,9 @@ export default async function ContactPage({
             <p className="eyebrow">What happens next</p>
             <ol>
               {[
-                "We read your enquiry and check whether we are the right fit.",
-                "A qualified accountant replies within one working day with a scope and a fixed fee.",
-                "If it works, we run a 15-minute onboarding call and take over the deadlines.",
+                "We read your enquiry and confirm we are the right fit.",
+                "An accountant replies within one working day with scope and a fixed fee.",
+                "We run a 15-minute onboarding call and take over the deadlines.",
               ].map((item, index) => (
                 <li key={item}>
                   <span>0{index + 1}</span>
