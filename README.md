@@ -231,7 +231,9 @@ annual-accounts rows from one component:
 - Shared chrome: `.feature__meta` (eyebrow only), `.feature__title`
   with the `.mark` band on the key phrase, `.feature__body`, a three-item
   checklist and a `.link-arrow` CTA. The per-service “from £x per month” line
-  beside the eyebrow is gone; pricing is stated only on `/pricing`.
+  beside the eyebrow is gone; pricing is stated only on `/pricing`. The Explore
+  link is the one red accent on the page (`--color-accent-red`), so each block
+  closes on a deliberate editorial mark in both themes.
 - `.feature__stage` is a dark green, gritted mat: a diagonal gradient wash, a
   blueprint grid masked with a radial fade (`.feature__stage::after`) and a 24%
   `grain-layer--panel`. The `ServiceVisual` sits on it edge to edge — no dither
