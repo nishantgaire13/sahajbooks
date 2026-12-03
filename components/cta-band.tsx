@@ -11,6 +11,7 @@ export function CtaBand({
   secondaryHref = "/pricing",
   secondaryLabel = "See pricing",
   footnote,
+  className = "",
 }: {
   eyebrow?: string;
   title: ReactNode;
@@ -20,9 +21,14 @@ export function CtaBand({
   secondaryHref?: string;
   secondaryLabel?: string;
   footnote?: string;
+  className?: string;
 }) {
   return (
-    <section className="cta-band relative isolate overflow-hidden border-t border-line bg-mark">
+    <section
+      className={`cta-band relative isolate overflow-hidden border-t border-line bg-mark${
+        className ? ` ${className}` : ""
+      }`}
+    >
       <div
         aria-hidden="true"
         className="grad-plate grad-plate--cta absolute inset-0 -z-10"
@@ -41,12 +47,12 @@ export function CtaBand({
         <p className="mono-label text-ink/70">{eyebrow}</p>
         <h2 className="h-page mx-auto mt-4 max-w-[640px] text-ink">{title}</h2>
         {body ? (
-          <p className="mx-auto mt-4 max-w-[520px] text-[15px] leading-relaxed text-ink-2">
+          <p className="cta-band__body mx-auto mt-4 max-w-[520px] text-[15px] leading-relaxed text-ink-2">
             {body}
           </p>
         ) : null}
 
-        <div className="btn-group btn-group--block mt-8 justify-center">
+        <div className="cta-band__actions btn-group btn-group--block mt-8 justify-center">
           <Link href={primaryHref} className="btn btn--primary btn--lg">
             {primaryLabel}
           </Link>
@@ -59,7 +65,7 @@ export function CtaBand({
         </div>
 
         {footnote ? (
-          <p className="mono mt-6 text-[10px] uppercase tracking-[0.1em] text-ink/60">
+          <p className="cta-band__foot mono mt-6 text-[10px] uppercase tracking-[0.1em] text-ink/60">
             {footnote}
           </p>
         ) : null}

@@ -205,7 +205,10 @@ export default function HomePage() {
       </section>
 
       {/* ================= FEATURE: BOOKKEEPING ================= */}
-      <section id="bookkeeping" className="section-tight border-t border-line">
+      <section
+        id="bookkeeping"
+        className="home-mobile-hide section-tight border-t border-line"
+      >
         <div className="shell">
           <FeatureBlock
             service={bookkeeping}
@@ -215,18 +218,18 @@ export default function HomePage() {
       </section>
 
       {/* ================= DARK: COMPLIANCE FLOW ================= */}
-      <div className="bg-paper text-[#111111]">
+      <div className="home-mobile-hide bg-paper text-[#111111]">
         <PixelBand rows={4} cols={160} className="text-[#111111]" />
       </div>
 
       <ComplianceFlow />
 
-      <div className="bg-paper text-[#111111]">
+      <div className="home-mobile-hide bg-paper text-[#111111]">
         <PixelBand rows={4} cols={160} flip className="text-[#111111]" />
       </div>
 
       {/* ================= FEATURE: PAYROLL ================= */}
-      <section id="payroll" className="section-tight">
+      <section id="payroll" className="home-mobile-hide section-tight">
         <div className="shell">
           <FeatureBlock
             service={payroll}
@@ -237,7 +240,10 @@ export default function HomePage() {
       </section>
 
       {/* ================= REMAINING SERVICES ================= */}
-      <section id="year-end" className="section-tight pb-16">
+      <section
+        id="year-end"
+        className="home-mobile-hide section-tight pb-16"
+      >
         <div className="shell">
           <div className="flex flex-col gap-4 border-t border-line pt-10 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -383,6 +389,7 @@ export default function HomePage() {
         }
         body="Book a free 15-minute call with a qualified ACCA accountant. No pressure, no obligation."
         footnote="No contract · ACCA qualified"
+        className="cta-band--lean"
       />
     </>
   );

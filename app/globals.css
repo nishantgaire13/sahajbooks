@@ -7586,52 +7586,36 @@ html[data-theme="dark"] .tgrid__card:hover {
   }
 }
 
-/* Phones swipe through the stories instead of watching a vertical wall drift.
-   One card plus a peek of the next, snapped, with the second loop copy hidden. */
-@media (max-width: 767px) {
+/* Phones get the same upward wall as desktop, in a single column, so the
+   stories are always in motion instead of waiting for a swipe. Reduced motion
+   keeps the static stacked list defined above. */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
   .tgrid {
-    height: auto;
-    overflow-x: auto;
-    overflow-y: hidden;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
-  .tgrid::-webkit-scrollbar {
-    display: none;
+    height: clamp(360px, 96vw, 430px);
+    overflow: hidden;
   }
 
   .tgrid__track {
-    flex-direction: row;
-    width: max-content;
-    animation: none;
-    will-change: auto;
+    flex-direction: column;
+    width: auto;
+    will-change: transform;
+    animation: tgrid-rise calc(var(--d, 46s) * 1.15) linear infinite;
   }
 
   .tgrid__set {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
-    padding-bottom: 2px;
-    grid-template-columns: none;
+    padding-bottom: 10px;
   }
 
   .tgrid__set + .tgrid__set {
-    display: none;
+    display: grid;
   }
 
   .tgrid__card {
-    width: min(82vw, 360px);
-    flex: none;
+    width: auto;
     min-height: 0;
-    scroll-snap-align: start;
-  }
-
-  .tgrid__card:hover {
-    border-color: color-mix(in srgb, var(--color-ink) 24%, transparent);
-    background: var(--color-paper);
   }
 }
 
@@ -10992,6 +10976,150 @@ html[data-theme="dark"] .enquiry__dots i:nth-child(3) {
     font-weight: 500;
     color: var(--color-brand-ink);
     text-decoration: none;
+  }
+
+  /* ---- phone-only reductions ------------------------------------------- */
+  .home-mobile-hide {
+    display: none;
+  }
+
+  .h-hero {
+    font-size: clamp(2rem, 8.8vw, 2.6rem);
+    line-height: 1.06;
+    letter-spacing: -0.032em;
+    text-wrap: balance;
+  }
+
+  .site-footer__meta {
+    display: none;
+  }
+
+  .cta-band--lean .cta-band__body,
+  .cta-band--lean .cta-band__foot {
+    display: none;
+  }
+
+  .cta-band--lean .cta-band__actions {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 22px;
+  }
+
+  .cta-band--lean .cta-band__actions .btn {
+    width: auto;
+    min-width: 0;
+    flex: 1 1 0;
+    height: 42px;
+    padding: 0 10px;
+    gap: 6px;
+    font-size: 12.5px;
+  }
+
+  /* The cursor act runs on phones too, aimed at the stacked dashboard
+     instead of the desktop rail. Reduced motion still disables it. */
+  .hc__cursor,
+  .hc__trail {
+    display: block;
+  }
+
+  .hc__cursor,
+  .hc__trail i {
+    animation-name: hc-cursor-mobile;
+    animation-duration: 20s;
+  }
+}
+
+/* The narrowest phones keep the two CTA buttons side by side without clipping
+   the longer label. */
+@media (max-width: 359px) {
+  .cta-band--lean .cta-band__actions .btn {
+    padding: 0 7px;
+    font-size: 11px;
+  }
+
+  .cta-band--lean .cta-band__actions .btn::before {
+    display: none;
+  }
+}
+
+@keyframes hc-cursor-mobile {
+  0% {
+    left: 86%;
+    top: 90%;
+    opacity: 0;
+    transform: scale(1);
+  }
+  2% {
+    opacity: 1;
+  }
+  8% {
+    left: 86%;
+    top: 90%;
+  }
+  18% {
+    left: 22%;
+    top: 40%;
+  }
+  20% {
+    left: 22%;
+    top: 40%;
+    transform: scale(1);
+  }
+  21% {
+    transform: scale(0.84);
+  }
+  23% {
+    transform: scale(1);
+  }
+  38% {
+    left: 22%;
+    top: 40%;
+  }
+  50% {
+    left: 54%;
+    top: 68%;
+  }
+  52% {
+    left: 54%;
+    top: 68%;
+    transform: scale(1);
+  }
+  53% {
+    transform: scale(0.84);
+  }
+  55% {
+    transform: scale(1);
+  }
+  70% {
+    left: 54%;
+    top: 68%;
+  }
+  82% {
+    left: 82%;
+    top: 88%;
+  }
+  84% {
+    left: 82%;
+    top: 88%;
+    transform: scale(1);
+  }
+  85% {
+    transform: scale(0.84);
+  }
+  87% {
+    transform: scale(1);
+  }
+  96% {
+    left: 82%;
+    top: 88%;
+    opacity: 1;
+  }
+  100% {
+    left: 86%;
+    top: 90%;
+    opacity: 0;
   }
 }
 

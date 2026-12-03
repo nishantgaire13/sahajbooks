@@ -284,17 +284,17 @@ homepage headline runs plain, without the `.mark` band; the marker is kept for
 inner pages. The “New / MTD for Income Tax starts April 2026” pill above the
 headline is gone as well; the MTD check still lives on `/pricing#mtd`.
 
-Below 640px the hero becomes a compact two-line masthead: the headline drops to
-`clamp(1.3rem, 6.2vw, 1.85rem)`, which keeps “Accounting and Finance / solutions
-to your business” on two lines down to 320px. The two CTAs sit on one row at
-40px high, and the primary label shortens to “Book a call” through
-`.hero-cta__short` so both fit without wrapping. Feature copy tightens to 13.5px
-with smaller gaps.
+Below 640px the hero becomes a bold three-line masthead: the headline runs at
+`clamp(2rem, 8.8vw, 2.6rem)` with balanced wrapping, so it stays large on a
+phone instead of shrinking to a caption. The two CTAs sit on one row at 40px
+high, and the primary label shortens to “Book a call” through `.hero-cta__short`
+so both fit without wrapping. Feature copy tightens to 13.5px with smaller gaps.
 
-Phones also drop “How we work” (it stays from 768px up), swipe the customer
-stories as a snapped horizontal row, and stack the five “Also covered” services
-as compact icon / name / price rows with the descriptions hidden. Under 768px
-the logo marquee fits four marks in view and runs in 14s.
+Phones drop the bookkeeping, compliance, payroll and “Also covered” blocks
+entirely, so the homepage runs hero, logos, the services intro, the moving
+stories and the closing call to action. “How we work” stays from 768px up. The
+customer wall keeps its upward drift in a single column, and the logo marquee
+fits four marks in view and runs in 14s.
 
 Dashboard density follows the container, not the viewport. Under 700px the hero
 console hides the spend/activity pair and shortens its chart; the service
@@ -316,13 +316,12 @@ Beyond the service blocks, `app/page.tsx` carries four sections:
   stories as dashed cards in a 3/2/1-column grid that glides slowly upward on a
   46s loop. The set is duplicated inside `.tgrid__track` so the loop has no
   seam, and the band is masked at the top and bottom so cards fade in and out of
-  the moving window. Hovering the wall holds it still. Below 768px the wall
-  becomes a scroll-snapped horizontal row showing one card and a peek of the
-  next, with the duplicate set hidden. Six stories carry a portrait from
-  `public/images/testimonials/`; the rest keep a mono initial badge. An SVG
-  `GridPattern` wash is masked into the top of each card and three blurred
-  radial ellipses sit behind the section. Reduced motion stops the desktop loop
-  and shows one static set.
+  the moving window. Hovering the wall holds it still. Below 768px the same loop
+  runs in a single column inside a shorter window, so the stories stay in motion
+  on phones. Six stories carry a portrait from `public/images/testimonials/`;
+  the rest keep a mono initial badge. An SVG `GridPattern` wash is masked into
+  the top of each card and three blurred radial ellipses sit behind the section.
+  Reduced motion stops the loop and shows one static set.
 - **How we work** — `.steps` is a four-column journey with a travelling pulse
   on the connector. Each step gets its own hue through `--tone` / `--tone-soft`
   (green, gold, lilac, blue), set from `STEP_TONES`. Hidden below 768px.
@@ -403,8 +402,10 @@ stay untouched.
 - Shared copy is shorter rather than hidden, so phones and desktop read the same
   sentence: service intros, process steps, bundle audiences, plan inclusions and
   the closing calls to action are all one or two lines.
-- Buttons never share an edge. The hero keeps its two CTAs side by side, while
-  About, service and CTA groups stack full width with a 10px gap.
+- Buttons never share an edge. The hero keeps its two CTAs side by side, and the
+  homepage closing band (`.cta-band--lean`) drops its sentence and footnote and
+  puts both buttons on one row at 42px. Other CTA groups stack full width with a
+  10px gap.
 - About stats are a 2x2 grid at roughly 90px per cell, with 12px labels and no
   detail line. Work and step rows compress to 16px of vertical padding.
 - Contact channels are hairline rows from 320px to 899px, then three cards from
@@ -416,7 +417,11 @@ stay untouched.
   link grid: Services and Company on row one, Legal and Social on row two. Four
   columns return at 768px and the brand sits beside the links at 1024px. The
   closing bar keeps the copyright, ACCA line, privacy, terms and new-client
-  status.
+  status. The location and hours line is hidden on phones.
+- The hero console keeps its cursor act on phones through
+  `hc-cursor-mobile`, aimed at the stacked dashboard rather than the desktop
+  rail. Homepage blocks marked `.home-mobile-hide` (bookkeeping, compliance,
+  payroll and the “Also covered” stack) are removed below 768px.
 
 
 ### Service dashboard

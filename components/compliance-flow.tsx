@@ -59,7 +59,11 @@ const points = [
 
 export function ComplianceFlow() {
   return (
-    <section className="vault" id="compliance" aria-labelledby="vault-title">
+    <section
+      className="vault home-mobile-hide"
+      id="compliance"
+      aria-labelledby="vault-title"
+    >
       <span aria-hidden="true" className="grain-layer grain-layer--dark" />
 
       <div className="shell vault__inner">
