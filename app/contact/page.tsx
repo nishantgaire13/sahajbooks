@@ -42,7 +42,7 @@ const channels = [
   {
     label: "Phone",
     value: site.phoneDisplay,
-    note: "Mon to Fri, 9am–5pm GMT",
+    note: "Mon–Fri, 9am–5pm GMT",
     href: `tel:${site.phoneHref}`,
     icon: "phone" as const,
   },

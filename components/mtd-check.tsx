@@ -108,7 +108,7 @@ export function MtdCheck() {
                 type="button"
                 onClick={() => setStep((current) => Math.max(0, current - 1))}
                 disabled={step === 0}
-                className="mono text-[10px] uppercase tracking-[0.08em] text-faint transition-colors hover:text-ink disabled:pointer-events-none disabled:opacity-40"
+                className="mono -my-2.5 py-2.5 text-[10px] uppercase tracking-[0.08em] text-faint transition-colors hover:text-ink disabled:pointer-events-none disabled:opacity-40"
               >
                 ‹ Back
               </button>

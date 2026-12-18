@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 
 import { ComplianceFlow } from "@/components/compliance-flow";
 import { CtaBand } from "@/components/cta-band";
@@ -98,13 +97,6 @@ const coverIcons: Record<string, IconName> = {
   "cis-scheme": "users",
   "management-accounts": "chart",
 };
-
-const STEP_TONES = [
-  { tone: "#2f7d4f", soft: "#e7f6dd" },
-  { tone: "#2f6f96", soft: "#e3f0f8" },
-  { tone: "#9a6a2f", soft: "#f8efdd" },
-  { tone: "#6b4f9c", soft: "#eee7f8" },
-];
 
 export default function HomePage() {
   const bookkeeping = services[1];
@@ -293,18 +285,18 @@ export default function HomePage() {
             <span className="bundle__glow" aria-hidden="true" />
             <span className="bundle__grid" aria-hidden="true" />
             <span className="bundle__copy">
-              <span className="bundle__eyebrow">Bundle everything</span>
+              <span className="bundle__eyebrow">Monthly bundles</span>
               <span className="bundle__title">
-                All seven services, one monthly plan.
+                Bundle your filings into one monthly fee.
               </span>
               <span className="bundle__body">
-                Books, payroll, VAT, tax and accounts under one engagement, at a
-                lower combined rate.
+                Bookkeeping and VAT in Starter, payroll and accounts in Growth,
+                and Self Assessment in Scale.
               </span>
             </span>
             <span className="bundle__side">
               <span className="bundle__price">
-                £150<em>/mo</em>
+                <em className="bundle__from">From</em>£150<em>/mo</em>
               </span>
               <span className="bundle__cta">
                 See plans
@@ -356,26 +348,14 @@ export default function HomePage() {
           />
 
           <ol className="steps">
-            {process.map((step, index) => {
-              const tone = STEP_TONES[index];
-              return (
-                <li
-                  className="steps__item"
-                  key={step.step}
-                  style={
-                    {
-                      "--tone": tone.tone,
-                      "--tone-soft": tone.soft,
-                    } as CSSProperties
-                  }
-                >
-                  <span className="steps__dot" aria-hidden="true" />
-                  <span className="steps__num">{step.step}</span>
-                  <h3 className="steps__title">{step.title}</h3>
-                  <p className="steps__body">{step.body}</p>
-                </li>
-              );
-            })}
+            {process.map((step) => (
+              <li className="steps__item" key={step.step}>
+                <span className="steps__dot" aria-hidden="true" />
+                <span className="steps__num">{step.step}</span>
+                <h3 className="steps__title">{step.title}</h3>
+                <p className="steps__body">{step.body}</p>
+              </li>
+            ))}
           </ol>
         </div>
       </section>

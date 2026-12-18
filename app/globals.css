@@ -6774,6 +6774,15 @@ html[data-theme="dark"] .hero-stage::before {
   color: rgba(234, 244, 227, 0.55);
 }
 
+.bundle__price em.bundle__from {
+  margin: 0 7px 0 0;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  vertical-align: 3px;
+  color: rgba(234, 244, 227, 0.66);
+}
+
 .bundle__cta {
   display: inline-flex;
   align-items: center;
@@ -7591,8 +7600,22 @@ html[data-theme="dark"] .tgrid__card:hover {
    keeps the static stacked list defined above. */
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
   .tgrid {
-    height: clamp(360px, 96vw, 430px);
+    height: clamp(400px, 112vw, 460px);
     overflow: hidden;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 22%,
+      #000 78%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 22%,
+      #000 78%,
+      transparent 100%
+    );
   }
 
   .tgrid__track {
@@ -7660,8 +7683,45 @@ html[data-theme="dark"] .tgrid__card:hover {
 }
 
 .steps__item {
+  --tone: #2f7d4f;
+  --tone-soft: #e7f6dd;
   position: relative;
   padding-right: 10px;
+}
+
+.steps__item:nth-child(2) {
+  --tone: #1f6b49;
+  --tone-soft: #def0e4;
+}
+
+.steps__item:nth-child(3) {
+  --tone: #4c8a2f;
+  --tone-soft: #eaf3dc;
+}
+
+.steps__item:nth-child(4) {
+  --tone: #56731a;
+  --tone-soft: #f0f5d8;
+}
+
+html[data-theme="dark"] .steps__item {
+  --tone: #7fd39b;
+  --tone-soft: rgba(127, 211, 155, 0.14);
+}
+
+html[data-theme="dark"] .steps__item:nth-child(2) {
+  --tone: #6ec8a0;
+  --tone-soft: rgba(110, 200, 160, 0.14);
+}
+
+html[data-theme="dark"] .steps__item:nth-child(3) {
+  --tone: #a4d67a;
+  --tone-soft: rgba(164, 214, 122, 0.14);
+}
+
+html[data-theme="dark"] .steps__item:nth-child(4) {
+  --tone: #c9e070;
+  --tone-soft: rgba(201, 224, 112, 0.14);
 }
 
 .steps__dot {
@@ -10186,13 +10246,10 @@ html[data-theme="dark"] .enquiry__dots i:nth-child(3) {
     font-size: 13px;
   }
 
-  .hero-actions .btn--primary {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-
+  .hero-actions .btn--primary,
   .hero-actions .btn--secondary {
-    flex: none;
+    flex: 1 1 0;
+    min-width: 0;
   }
 
   .hero-cta__long {
@@ -10657,7 +10714,7 @@ html[data-theme="dark"] .enquiry__dots i:nth-child(3) {
 
   .about-hero__meta {
     margin-top: 14px;
-    font-size: 9px;
+    font-size: 9.5px;
   }
 
   .about-hero .btn-group {
@@ -10771,7 +10828,7 @@ html[data-theme="dark"] .enquiry__dots i:nth-child(3) {
   .contact-channel__label {
     grid-area: label;
     align-self: end;
-    font-size: 8.5px;
+    font-size: 9.5px;
   }
 
   .contact-channel b {
@@ -10843,7 +10900,7 @@ html[data-theme="dark"] .enquiry__dots i:nth-child(3) {
   }
 
   .enquiry__foot p {
-    font-size: 8.5px;
+    font-size: 9.5px;
   }
 
   .contact-legal {
@@ -10911,6 +10968,7 @@ html[data-theme="dark"] .enquiry__dots i:nth-child(3) {
 
   .price-plan__fine {
     margin-top: 9px;
+    font-size: 9.5px;
   }
 
   .price-split {
@@ -10971,8 +11029,9 @@ html[data-theme="dark"] .enquiry__dots i:nth-child(3) {
 
   .site-footer__all {
     display: inline-block;
-    margin-top: 7px;
-    font-size: 12px;
+    margin-top: 2px;
+    padding: 8px 0;
+    font-size: 12.5px;
     font-weight: 500;
     color: var(--color-brand-ink);
     text-decoration: none;
@@ -11028,6 +11087,87 @@ html[data-theme="dark"] .enquiry__dots i:nth-child(3) {
   .hc__trail i {
     animation-name: hc-cursor-mobile;
     animation-duration: 20s;
+  }
+
+  /* ---- phone tap targets and small labels ------------------------------ */
+  .site-footer__title {
+    margin-bottom: 4px;
+    font-size: 9.5px;
+  }
+
+  .site-footer__list {
+    gap: 0;
+  }
+
+  .site-footer .site-footer__link {
+    display: block;
+    padding: 8px 0;
+  }
+
+  .site-logo {
+    padding-block: 8px;
+    margin-block: -8px;
+  }
+
+  .link-arrow {
+    padding-block: 7px;
+  }
+
+  .legal-toc a {
+    display: inline-block;
+    padding-block: 6px;
+  }
+
+  .legal-toc ol > li + li {
+    margin-top: 2px;
+  }
+
+  .theme-toggle {
+    font-size: 10px;
+  }
+
+  .svc-row__cat {
+    font-size: 9.5px;
+  }
+
+  .about-rows__num {
+    font-size: 10px;
+  }
+
+  .site-footer__fine,
+  .site-footer__fine-link {
+    font-size: 9.5px;
+  }
+
+  .site-footer__legal .site-footer__fine-link {
+    display: inline-block;
+    padding: 9px 0;
+  }
+
+  .breadcrumbs a {
+    display: inline-block;
+    padding-block: 9px;
+    margin-block: -9px;
+  }
+
+  .prose-sahaj a,
+  .contact-legal a,
+  .enquiry__link,
+  .link-quiet {
+    padding-block: 10px;
+  }
+
+  .price-plans__note,
+  .price-plan__bill,
+  .price-plan__tag,
+  .price-fold > summary em,
+  .pricing-row__name em,
+  .pricing-row__price em,
+  .svc-buy__meta,
+  .enquiry__status,
+  .enquiry__panel-num,
+  .enquiry__req {
+    font-size: 9.5px;
   }
 }
 
@@ -11160,7 +11300,7 @@ html[data-theme="dark"] .enquiry__dots i:nth-child(3) {
   .contact-channel__label {
     grid-area: label;
     align-self: end;
-    font-size: 8.5px;
+    font-size: 9.5px;
   }
 
   .contact-channel b {

@@ -401,7 +401,7 @@ const payroll: Dashboard = {
   alt: "Illustrative SahajBooks payroll dashboard: net pay of £13,479 for eight employees, RTI accepted, payroll split and recent payslips.",
   active: "payroll",
   page: "Payroll",
-  meta: "November 2024 · 8 employees",
+  meta: "November 2026 · 8 employees",
   balance: {
     label: "Net pay this month",
     value: "£13,479.00",
@@ -430,7 +430,7 @@ const payroll: Dashboard = {
       [54, 21], [61, 24], [58, 23], [64, 25], [67, 26], [72, 28],
     ]),
     axis: ["0", "4k", "8k"],
-    tip: { label: "June 2024", income: "£15,800", expense: "£6,400" },
+    tip: { label: "June 2026", income: "£15,800", expense: "£6,400" },
   },
   table: {
     title: "Recent payslips",
@@ -460,16 +460,16 @@ const payroll: Dashboard = {
 };
 
 const vat: Dashboard = {
-  alt: "Illustrative SahajBooks bookkeeping dashboard: net VAT payable of £8,660 for Q4, sales, purchases, spend by category and recent transactions.",
+  alt: "Illustrative SahajBooks bookkeeping dashboard: net VAT payable of £8,660 for Q3, sales, purchases, spend by category and recent transactions.",
   active: "vat",
   page: "Bookkeeping",
-  meta: "Q4 2025–26 · VAT filed",
+  meta: "Q3 2026 · VAT filed",
   balance: {
     label: "Net VAT payable",
     value: "£8,660.00",
     meta: [
-      ["Due", "7 Feb"],
-      ["Period", "Q4"],
+      ["Due", "7 Nov"],
+      ["Period", "Q3"],
     ],
   },
   kpis: [
@@ -492,16 +492,16 @@ const vat: Dashboard = {
       [58, 31], [67, 36], [63, 34], [72, 39], [69, 37], [78, 42],
     ]),
     axis: ["0", "4k", "8k"],
-    tip: { label: "June 2025", income: "£61,000", expense: "£33,000" },
+    tip: { label: "June 2026", income: "£61,000", expense: "£33,000" },
   },
   table: {
     title: "Recent transactions",
-    meta: "January",
+    meta: "December",
     rows: [
-      { name: "Electricity Bill", sub: "Utilities", date: "12 Jan", amount: "£245.81", status: "Filed", tone: "ok" },
-      { name: "Adobe Creative Cloud", sub: "Software", date: "10 Jan", amount: "£54.99", status: "Filed", tone: "ok" },
-      { name: "Studio rent", sub: "Premises", date: "06 Jan", amount: "£1,450.00", status: "Review", tone: "warn" },
-      { name: "Trainline", sub: "Travel", date: "04 Jan", amount: "£86.40", status: "Filed", tone: "ok" },
+      { name: "Electricity Bill", sub: "Utilities", date: "16 Dec", amount: "£245.81", status: "Filed", tone: "ok" },
+      { name: "Adobe Creative Cloud", sub: "Software", date: "14 Dec", amount: "£54.99", status: "Filed", tone: "ok" },
+      { name: "Studio rent", sub: "Premises", date: "10 Dec", amount: "£1,450.00", status: "Review", tone: "warn" },
+      { name: "Trainline", sub: "Travel", date: "08 Dec", amount: "£86.40", status: "Filed", tone: "ok" },
     ],
   },
   donut: {
@@ -517,15 +517,15 @@ const vat: Dashboard = {
   activity: [
     { initials: "BF", who: "Bank feed", what: "reconciled 42 transactions", when: "2 min" },
     { initials: "AC", who: "ACCA team", what: "coded 148 invoices", when: "6 min" },
-    { initials: "HM", who: "HMRC", what: "accepted the Q4 return", when: "09:41" },
+    { initials: "HM", who: "HMRC", what: "accepted the Q3 return", when: "09:41" },
   ],
 };
 
 const ct: Dashboard = {
-  alt: "Illustrative SahajBooks corporation tax dashboard: £12,400 due for 2023–24, taxable profit of £62,000 and the filing schedule.",
+  alt: "Illustrative SahajBooks corporation tax dashboard: £12,400 due for 2025–26, taxable profit of £62,000 and the filing schedule.",
   active: "yearend",
   page: "Corporation tax",
-  meta: "FY 2023–24 · CT600 filed",
+  meta: "FY 2025–26 · CT600 filed",
   balance: {
     label: "Corporation tax due",
     value: "£12,400.00",
@@ -554,11 +554,11 @@ const ct: Dashboard = {
       [46, 24], [52, 27], [50, 26], [57, 29], [55, 28], [62, 31],
     ]),
     axis: ["0", "4k", "8k"],
-    tip: { label: "Q3 2023", income: "£48,000", expense: "£25,000" },
+    tip: { label: "Q3 2025", income: "£48,000", expense: "£25,000" },
   },
   table: {
     title: "Filing schedule",
-    meta: "FY 2023–24",
+    meta: "FY 2025–26",
     rows: [
       { name: "Statutory accounts", sub: "Companies House", date: "12 Jun", amount: "—", status: "Filed", tone: "ok" },
       { name: "CT600 return", sub: "HMRC", date: "12 Jun", amount: "—", status: "Filed", tone: "ok" },
@@ -587,7 +587,7 @@ const accounts: Dashboard = {
   alt: "Illustrative SahajBooks year-end dashboard: net profit of £48,200 on £284,000 turnover, with revenue and cost breakdowns.",
   active: "yearend",
   page: "Year end",
-  meta: "Year ended 31 March 2024",
+  meta: "Year ended 31 March 2026",
   balance: {
     label: "Net profit",
     value: "£48,200.00",
@@ -616,16 +616,16 @@ const accounts: Dashboard = {
       [51, 28], [58, 31], [55, 30], [63, 34], [60, 33], [68, 37],
     ]),
     axis: ["0", "4k", "8k"],
-    tip: { label: "October 2023", income: "£63,000", expense: "£34,000" },
+    tip: { label: "October 2025", income: "£63,000", expense: "£34,000" },
   },
   table: {
     title: "Profit and loss",
     meta: "12 months",
     rows: [
-      { name: "Turnover", sub: "Sales", date: "FY 24", amount: "£284,000", status: "Closed", tone: "ok" },
-      { name: "Cost of sales", sub: "Direct costs", date: "FY 24", amount: "£172,000", status: "Closed", tone: "ok" },
-      { name: "Gross profit", sub: "39.4% margin", date: "FY 24", amount: "£112,000", status: "Check", tone: "warn" },
-      { name: "Net profit", sub: "17.0% margin", date: "FY 24", amount: "£48,200", status: "Filed", tone: "ok" },
+      { name: "Turnover", sub: "Sales", date: "FY 26", amount: "£284,000", status: "Closed", tone: "ok" },
+      { name: "Cost of sales", sub: "Direct costs", date: "FY 26", amount: "£172,000", status: "Closed", tone: "ok" },
+      { name: "Gross profit", sub: "39.4% margin", date: "FY 26", amount: "£112,000", status: "Check", tone: "warn" },
+      { name: "Net profit", sub: "17.0% margin", date: "FY 26", amount: "£48,200", status: "Filed", tone: "ok" },
     ],
   },
   donut: {
@@ -646,10 +646,10 @@ const accounts: Dashboard = {
 };
 
 const sa: Dashboard = {
-  alt: "Illustrative SahajBooks self assessment dashboard: £9,240 balancing payment for 2023–24, income sources and the payment schedule.",
+  alt: "Illustrative SahajBooks self assessment dashboard: £9,240 balancing payment for 2025–26, income sources and the payment schedule.",
   active: "dashboard",
   page: "Self assessment",
-  meta: "2023–24 · SA100 submitted",
+  meta: "2025–26 · SA100 submitted",
   balance: {
     label: "Balancing payment",
     value: "£9,240.00",
@@ -678,16 +678,16 @@ const sa: Dashboard = {
       [36, 12], [44, 15], [42, 14], [50, 17], [48, 16], [56, 19],
     ]),
     axis: ["0", "4k", "8k"],
-    tip: { label: "September 2024", income: "£44,000", expense: "£15,000" },
+    tip: { label: "September 2025", income: "£44,000", expense: "£15,000" },
   },
   table: {
     title: "Payment schedule",
-    meta: "2024–25",
+    meta: "2025–26",
     rows: [
-      { name: "Balancing payment", sub: "31 Jan 2025", date: "Jan", amount: "£4,640", status: "Due", tone: "warn" },
-      { name: "First payment on account", sub: "31 Jan 2025", date: "Jan", amount: "£4,600", status: "Due", tone: "warn" },
-      { name: "Second payment on account", sub: "31 Jul 2025", date: "Jul", amount: "£4,600", status: "Next", tone: "muted" },
-      { name: "SA100 submission", sub: "12 Jan 2025", date: "Jan", amount: "—", status: "Filed", tone: "ok" },
+      { name: "Balancing payment", sub: "31 Jan 2027", date: "Jan", amount: "£4,640", status: "Due", tone: "warn" },
+      { name: "First payment on account", sub: "31 Jan 2027", date: "Jan", amount: "£4,600", status: "Due", tone: "warn" },
+      { name: "Second payment on account", sub: "31 Jul 2027", date: "Jul", amount: "£4,600", status: "Next", tone: "muted" },
+      { name: "SA100 submission", sub: "12 Jan 2027", date: "Jan", amount: "—", status: "Filed", tone: "ok" },
     ],
   },
   donut: {
@@ -711,12 +711,12 @@ const cis: Dashboard = {
   alt: "Illustrative SahajBooks CIS dashboard: £4,840 in deductions due, twelve verified subcontractors and the subcontractor ledger.",
   active: "payroll",
   page: "CIS",
-  meta: "November 2024 · 12 subcontractors",
+  meta: "December 2026 · 12 subcontractors",
   balance: {
     label: "Deductions due to HMRC",
     value: "£4,840.00",
     meta: [
-      ["Due", "19 Nov"],
+      ["Due", "19 Dec"],
       ["Gross", "£24,200"],
     ],
   },
@@ -740,16 +740,16 @@ const cis: Dashboard = {
       [44, 18], [52, 21], [49, 20], [57, 23], [54, 22], [62, 25],
     ]),
     axis: ["0", "4k", "8k"],
-    tip: { label: "July 2024", income: "£44,000", expense: "£18,000" },
+    tip: { label: "July 2026", income: "£44,000", expense: "£18,000" },
   },
   table: {
     title: "Subcontractor ledger",
-    meta: "November",
+    meta: "December",
     rows: [
-      { name: "A. Khan Groundworks", sub: "CIS verified · 20%", date: "12 Nov", amount: "£7,520", status: "Paid", tone: "ok" },
-      { name: "B. Ellis Electrical", sub: "CIS verified · 20%", date: "12 Nov", amount: "£5,760", status: "Paid", tone: "ok" },
-      { name: "C. Ward Joinery", sub: "Net of materials", date: "14 Nov", amount: "£5,440", status: "Paid", tone: "ok" },
-      { name: "D. Moss Roofing", sub: "Verification due", date: "16 Nov", amount: "£3,900", status: "Hold", tone: "warn" },
+      { name: "A. Khan Groundworks", sub: "CIS verified · 20%", date: "12 Dec", amount: "£7,520", status: "Paid", tone: "ok" },
+      { name: "B. Ellis Electrical", sub: "CIS verified · 20%", date: "12 Dec", amount: "£5,760", status: "Paid", tone: "ok" },
+      { name: "C. Ward Joinery", sub: "Net of materials", date: "14 Dec", amount: "£5,440", status: "Paid", tone: "ok" },
+      { name: "D. Moss Roofing", sub: "Verification due", date: "16 Dec", amount: "£3,900", status: "Hold", tone: "warn" },
     ],
   },
   donut: {
@@ -763,9 +763,9 @@ const cis: Dashboard = {
     ],
   },
   activity: [
-    { initials: "AC", who: "ACCA team", what: "verified 12 subcontractors", when: "19 Nov" },
-    { initials: "HM", who: "HMRC", what: "accepted the CIS return", when: "19 Nov" },
-    { initials: "AK", who: "A. Khan", what: "received his statement", when: "20 Nov" },
+    { initials: "AC", who: "ACCA team", what: "verified 12 subcontractors", when: "19 Dec" },
+    { initials: "HM", who: "HMRC", what: "accepted the CIS return", when: "19 Dec" },
+    { initials: "AK", who: "A. Khan", what: "received his statement", when: "20 Dec" },
   ],
 };
 
@@ -773,7 +773,7 @@ const management: Dashboard = {
   alt: "Illustrative SahajBooks management accounts dashboard: net profit of £48,200 for Q3, revenue, gross profit and cash at bank.",
   active: "reports",
   page: "Reports",
-  meta: "Q3 2024 · management pack",
+  meta: "Q3 2026 · management pack",
   balance: {
     label: "Net profit this quarter",
     value: "£48,200.00",
@@ -802,7 +802,7 @@ const management: Dashboard = {
       [46, 22], [52, 25], [50, 24], [56, 27], [54, 26], [60, 29],
     ]),
     axis: ["0", "4k", "8k"],
-    tip: { label: "September 2024", income: "£48,000", expense: "£23,000" },
+    tip: { label: "September 2026", income: "£48,000", expense: "£23,000" },
   },
   table: {
     title: "Recent transactions",

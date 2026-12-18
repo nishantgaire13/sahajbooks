@@ -77,7 +77,7 @@ export default function AboutPage() {
             </p>
 
             <p className="about-hero__meta mono">
-              Kathmandu, Nepal <em aria-hidden="true">·</em> Mon–Fri, 9–5 GMT
+              Kathmandu, Nepal <em aria-hidden="true">·</em> Mon–Fri, 9am–5pm GMT
             </p>
 
             <div className="btn-group mt-7">
@@ -205,7 +205,7 @@ export default function AboutPage() {
         primaryLabel="Book your free call"
         secondaryHref="/pricing"
         secondaryLabel="See pricing"
-        footnote="24h reply · Mon–Fri, 9–5 GMT"
+        footnote="24h reply · Mon–Fri, 9am–5pm GMT"
       />
     </>
   );

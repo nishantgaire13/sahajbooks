@@ -98,7 +98,7 @@ export default async function ServicePage({
         body={service.tagline}
         aside={
           <SidePanel label="At a glance">
-            <p className="mono text-[9px] uppercase tracking-[0.08em] text-faint">
+            <p className="mono text-[9.5px] uppercase tracking-[0.08em] text-faint">
               Fee
             </p>
             <p className="mt-1 flex items-baseline gap-1.5">
@@ -142,7 +142,7 @@ export default async function ServicePage({
             </Link>
             <Link
               href="/pricing"
-              className="mt-3 block text-center text-[12px] text-muted underline decoration-line-2 underline-offset-4 transition-colors hover:text-ink"
+              className="mt-3 block py-2 text-center text-[12px] text-muted underline decoration-line-2 underline-offset-4 transition-colors hover:text-ink"
             >
               See all pricing
             </Link>
@@ -313,7 +313,7 @@ export default async function ServicePage({
           >
             <Link
               href={`/services/${previous.slug}`}
-              className="group flex items-center gap-2 text-[13px] text-muted transition-colors hover:text-ink"
+              className="group flex items-center gap-2 py-2 text-[13px] text-muted transition-colors hover:text-ink"
             >
               <span aria-hidden="true" className="text-faint">
                 ‹
@@ -322,7 +322,7 @@ export default async function ServicePage({
             </Link>
             <Link
               href={`/services/${next.slug}`}
-              className="group flex items-center gap-2 text-[13px] text-muted transition-colors hover:text-ink"
+              className="group flex items-center gap-2 py-2 text-[13px] text-muted transition-colors hover:text-ink"
             >
               {next.navLabel}
               <span aria-hidden="true" className="text-faint">

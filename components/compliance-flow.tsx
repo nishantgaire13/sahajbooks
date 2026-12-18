@@ -98,7 +98,7 @@ export function ComplianceFlow() {
               <div className="flow__card-top">
                 <div>
                   <p className="flow__card-label">
-                    VAT return <span>·</span> Q4 2025–26
+                    VAT return <span>·</span> Q4 2026
                   </p>
                   <p className="flow__card-amount">
                     £8,660<span>.00</span>

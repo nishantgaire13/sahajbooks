@@ -38,7 +38,7 @@ export function LegalPage({
               <p className="mono text-[9.5px] uppercase tracking-[0.1em] text-faint">
                 On this page
               </p>
-              <nav aria-label="On this page" className="mt-3">
+              <nav aria-label="On this page" className="legal-toc mt-3">
                 <ol className="space-y-2">
                   {sections.map((section, index) => (
                     <li key={section.id} className="flex gap-2.5">

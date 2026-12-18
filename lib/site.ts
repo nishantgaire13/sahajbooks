@@ -16,7 +16,7 @@ export const site = {
   phoneHref: "+9779847296992",
   location: "Kathmandu, Nepal",
   locationNote: "Serving UK clients remotely",
-  hours: "Monday to Friday, 9am–5pm GMT",
+  hours: "Mon–Fri, 9am–5pm GMT",
   founded: "2023",
   social: [
     {

@@ -37,7 +37,7 @@ export function Logo({
     <Link
       href="/"
       aria-label="SahajBooks — home"
-      className={`inline-flex items-center gap-2.5 text-ink transition-opacity hover:opacity-70 ${className}`}
+      className={`site-logo inline-flex items-center gap-2.5 text-ink transition-opacity hover:opacity-70 ${className}`}
     >
       <LogoMark size={size} />
       <span

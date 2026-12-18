@@ -311,20 +311,22 @@ Beyond the service blocks, `app/page.tsx` carries four sections:
   1100px, three across to 768px, then one compact row per service on phones;
   each card lifts a green edge and arrow on hover.
 - **Bundle band** — `.bundle` is a dark, grain-lit link to `/pricing` with a
-  moving glow and blueprint grid, priced at £150/mo.
+  moving glow and blueprint grid, priced from £150/mo and naming what sits in
+  Starter, Growth and Scale so the band matches the pricing page.
 - **Customer stories** — `components/testimonials-grid.tsx` renders the nine
   stories as dashed cards in a 3/2/1-column grid that glides slowly upward on a
   46s loop. The set is duplicated inside `.tgrid__track` so the loop has no
   seam, and the band is masked at the top and bottom so cards fade in and out of
   the moving window. Hovering the wall holds it still. Below 768px the same loop
-  runs in a single column inside a shorter window, so the stories stay in motion
-  on phones. Six stories carry a portrait from `public/images/testimonials/`;
+  runs in a single column inside a shorter window with a stronger fade at both
+  edges, so the stories stay in motion on phones. Six stories carry a portrait from `public/images/testimonials/`;
   the rest keep a mono initial badge. An SVG `GridPattern` wash is masked into
   the top of each card and three blurred radial ellipses sit behind the section.
   Reduced motion stops the loop and shows one static set.
 - **How we work** — `.steps` is a four-column journey with a travelling pulse
-  on the connector. Each step gets its own hue through `--tone` / `--tone-soft`
-  (green, gold, lilac, blue), set from `STEP_TONES`. Hidden below 768px.
+  on the connector. Each step gets its own green-family hue through `--tone` /
+  `--tone-soft`, assigned by `nth-child` rules in `app/globals.css` with a
+  brighter set for dark mode. Hidden below 768px.
 
 ### Services index
 
@@ -402,10 +404,14 @@ stay untouched.
 - Shared copy is shorter rather than hidden, so phones and desktop read the same
   sentence: service intros, process steps, bundle audiences, plan inclusions and
   the closing calls to action are all one or two lines.
-- Buttons never share an edge. The hero keeps its two CTAs side by side, and the
-  homepage closing band (`.cta-band--lean`) drops its sentence and footnote and
-  puts both buttons on one row at 42px. Other CTA groups stack full width with a
-  10px gap.
+- Buttons never share an edge. The hero keeps its two CTAs side by side and
+  equal width (each takes half the row from 320px to 639px), and the homepage
+  closing band (`.cta-band--lean`) drops its sentence and footnote and puts both
+  buttons on one row at 42px. Other CTA groups stack full width with a 10px gap.
+- Phone tap targets are padded to at least 32px high without changing the
+  layout: footer and legal links, breadcrumbs, legal contents, inline prose and
+  enquiry links, the logo, the theme switch, service prev/next links and the
+  pricing/MTD folds. Mono micro-labels rise to at least 9px on phones.
 - About stats are a 2x2 grid at roughly 90px per cell, with 12px labels and no
   detail line. Work and step rows compress to 16px of vertical padding.
 - Contact channels are hairline rows from 320px to 899px, then three cards from

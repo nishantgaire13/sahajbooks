@@ -64,9 +64,9 @@ function Monogram({ size = 26 }: { size?: number }) {
 }
 
 const rows = [
-  { label: "VAT Q4 2024", value: "£8,660", status: "Filed" },
-  { label: "Payroll Nov", value: "£13,479", status: "RTI sent" },
-  { label: "CT600 2023/24", value: "£12,400", status: "Filed" },
+  { label: "VAT Q3 2026", value: "£8,660", status: "Filed" },
+  { label: "Payroll Dec", value: "£13,479", status: "RTI sent" },
+  { label: "CT600 2025/26", value: "£12,400", status: "Filed" },
 ];
 
 export async function renderOgImage() {
@@ -239,7 +239,7 @@ export async function renderOgImage() {
                 color: FAINT,
               }}
             >
-              <div style={{ display: "flex" }}>Compliance 2025–26</div>
+              <div style={{ display: "flex" }}>Compliance 2026–27</div>
               <div style={{ display: "flex", color: "#1b6c3c" }}>On track</div>
             </div>
 

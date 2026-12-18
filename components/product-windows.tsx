@@ -87,17 +87,17 @@ function WindowFooter({ children }: { children: ReactNode }) {
 /* -------------------------------------------------------------------------- */
 
 const vatQuarters = [
-  { q: "Q1 2024", amount: "£7,240", status: "Filed" },
-  { q: "Q2 2024", amount: "£8,100", status: "Filed" },
-  { q: "Q3 2024", amount: "£9,340", status: "Filed" },
-  { q: "Q4 2024", amount: "£8,660", status: "On time" },
+  { q: "Q4 2025", amount: "£7,240", status: "Filed" },
+  { q: "Q1 2026", amount: "£8,100", status: "Filed" },
+  { q: "Q2 2026", amount: "£9,340", status: "Filed" },
+  { q: "Q3 2026", amount: "£8,660", status: "On time" },
 ] as const;
 
 const revenueSeries = [32, 41, 38, 52, 47, 61, 58, 66, 63, 74, 71, 84];
 
 export function OverviewWindow() {
   return (
-    <Window title="sahajbooks / compliance" meta="2025–26">
+    <Window title="sahajbooks / compliance" meta="2026–27">
       <div className="flex items-stretch border-b border-line px-1">
         {["Overview", "VAT", "Payroll", "CT600"].map((tab, index) => (
           <span
@@ -129,7 +129,7 @@ export function OverviewWindow() {
             VAT due
           </p>
           <p className="num mt-1 text-[15px] leading-none">£8,660</p>
-          <p className="mt-1 text-[9px] leading-none text-faint">Q4 2024</p>
+          <p className="mt-1 text-[9px] leading-none text-faint">Q3 2026</p>
         </div>
         <div className="px-3 py-2.5">
           <p className="mono text-[9px] uppercase tracking-[0.08em] text-faint">
@@ -215,10 +215,10 @@ export function FilingStatusCard({ className = "" }: { className?: string }) {
 
 export function PayrollWindow() {
   return (
-    <Window title="payroll / november" meta="RTI">
+    <Window title="payroll / december" meta="RTI">
       <div className="flex items-center justify-between border-b border-line px-4 py-3">
         <div>
-          <p className="text-[11px] font-medium leading-none">November 2024</p>
+          <p className="text-[11px] font-medium leading-none">December 2026</p>
           <p className="mt-1 text-[10px] leading-none text-faint">
             8 employees · monthly cycle
           </p>
@@ -281,7 +281,7 @@ export function PayrollWindow() {
 
 export function VatWindow() {
   return (
-    <Window title="vat return · q4 2025–26" meta="MTD">
+    <Window title="vat return · q3 2026" meta="MTD">
       <div className="border-b border-line px-4 pb-3.5 pt-3">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -302,7 +302,7 @@ export function VatWindow() {
             Return period
           </span>
           <span className="mono text-[9.5px] tracking-[0.01em] text-ink">
-            01 Oct — 31 Dec
+            01 Jul — 30 Sep
           </span>
         </div>
       </div>
@@ -341,10 +341,10 @@ export function VatWindow() {
         </div>
         <div className="mt-2.5 flex h-[78px] items-end gap-2">
           {[
-            { q: "Q1", value: "£7.2k", height: 24 },
-            { q: "Q2", value: "£8.1k", height: 32 },
-            { q: "Q3", value: "£9.3k", height: 42 },
-            { q: "Q4", value: "£8.7k", height: 36 },
+            { q: "Q4 25", value: "£7.2k", height: 24 },
+            { q: "Q1", value: "£8.1k", height: 32 },
+            { q: "Q2", value: "£9.3k", height: 42 },
+            { q: "Q3", value: "£8.7k", height: 36 },
           ].map((item, index) => (
             <div
               key={item.q}
@@ -386,7 +386,7 @@ export function VatWindow() {
           ✓
         </span>
         <span className="text-[10px] leading-tight text-muted">
-          Submitted to HMRC · 07 Feb 2026
+          Submitted to HMRC · 07 Nov 2026
         </span>
         <span className="mono ml-auto text-[8.5px] leading-tight text-faint">
           09:41
@@ -398,7 +398,7 @@ export function VatWindow() {
 
 export function CtWindow() {
   return (
-    <Window title="ct600 / 2023–24" meta="HMRC">
+    <Window title="ct600 / 2025–26" meta="HMRC">
       <div className="flex items-end justify-between border-b border-line px-4 py-3.5">
         <div>
           <p className="mono text-[9px] uppercase tracking-[0.08em] text-faint">
@@ -420,7 +420,7 @@ export function CtWindow() {
 
 export function AccountsWindow() {
   return (
-    <Window title="annual accounts / 2023–24" meta="FRS 102">
+    <Window title="annual accounts / 2025–26" meta="FRS 102">
       <div className="flex items-end justify-between border-b border-line px-4 py-3.5">
         <div>
           <p className="mono text-[9px] uppercase tracking-[0.08em] text-faint">
@@ -442,7 +442,7 @@ export function AccountsWindow() {
 
 export function SaWindow() {
   return (
-    <Window title="sa100 / 2023–24" meta="HMRC">
+    <Window title="sa100 / 2025–26" meta="HMRC">
       <div className="flex items-end justify-between border-b border-line px-4 py-3.5">
         <div>
           <p className="mono text-[9px] uppercase tracking-[0.08em] text-faint">
@@ -486,7 +486,7 @@ export function CisWindow() {
 
 export function MgmtWindow() {
   return (
-    <Window title="management accounts / q3" meta="2024">
+    <Window title="management accounts / q3" meta="2026">
       <div className="flex items-end justify-between border-b border-line px-4 py-3.5">
         <div>
           <p className="mono text-[9px] uppercase tracking-[0.08em] text-faint">
@@ -529,7 +529,7 @@ export function DeadlineWindow() {
       </div>
 
       <div className="flex items-center justify-between px-4 pb-2 pt-3">
-        <span className="text-[12px] font-medium text-on-dark">January 2025</span>
+        <span className="text-[12px] font-medium text-on-dark">January 2027</span>
         <span className="mono text-[9px] uppercase tracking-[0.08em] text-on-dark-muted">
           GMT
         </span>
@@ -569,7 +569,7 @@ export function DeadlineWindow() {
             </p>
             <p className="mt-0.5 text-[11px] text-on-dark">PAYE &amp; CIS payment</p>
           </div>
-          <span className="chip chip--ok">Filed</span>
+          <span className="chip chip--ok">On track</span>
         </div>
         <div className="flex items-center justify-between gap-3 px-4 py-2.5">
           <div>

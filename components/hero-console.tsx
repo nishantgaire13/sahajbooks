@@ -27,7 +27,7 @@ const KPIS = [
     icon: "vat" as IconName,
     label: "VAT due · Q4",
     value: "£8,660",
-    meta: "22 Jan · on track",
+    meta: "7 Feb · on track",
     tone: "plain" as const,
   },
   {
@@ -42,7 +42,7 @@ const KPIS = [
 const TX = [
   {
     name: "Stripe payout",
-    sub: "Card sales · 18 Nov",
+    sub: "Card sales · 18 Dec",
     tag: "Sales",
     amount: "+£8,240.00",
     status: "Matched",
@@ -58,7 +58,7 @@ const TX = [
   },
   {
     name: "Adobe Creative Cloud",
-    sub: "Software · 16 Nov",
+    sub: "Software · 16 Dec",
     tag: "Tools",
     amount: "−£58.80",
     status: "Receipt",
@@ -66,7 +66,7 @@ const TX = [
   },
   {
     name: "Trainline",
-    sub: "Client travel · 15 Nov",
+    sub: "Client travel · 15 Dec",
     tag: "Travel",
     amount: "−£96.40",
     status: "Receipt",
@@ -83,7 +83,7 @@ const FEED = [
   {
     icon: "users" as IconName,
     title: "8 payslips delivered",
-    meta: "November run · 18 min ago",
+    meta: "December run · 18 min ago",
   },
   {
     icon: "spark" as IconName,
@@ -339,7 +339,7 @@ export function HeroConsole() {
                 <h3>
                   Good morning, Nishant
                 </h3>
-                <p>Tuesday 18 November · November payroll runs Friday</p>
+                <p>Friday 18 December · December payroll runs today</p>
               </div>
               <div className="hc__head-actions">
                 <span className="hc__btn hc__btn--ghost">

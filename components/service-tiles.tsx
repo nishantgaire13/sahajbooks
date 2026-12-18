@@ -27,18 +27,18 @@ type Preview = {
 /* Keyed by visual kind so TypeScript catches a missing service preview. */
 const PREVIEWS: Record<VisualKind, Preview> = {
   payroll: {
-    window: "payroll / jul",
+    window: "payroll / dec",
     cadence: "per month",
     status: "Filed",
     tone: "ok",
-    primary: { label: "Net pay", value: "£13,479", meta: "12 employees · 28 Jul" },
+    primary: { label: "Net pay", value: "£13,479", meta: "12 employees · 18 Dec" },
     secondary: { label: "PAYE & NI", value: "£4,402", delta: "+2.4%" },
     bars: [42, 54, 47, 62, 56, 70, 64, 78, 72, 91],
     rows: [
       { name: "RTI to HMRC", amount: "On time", tone: "ok" },
       { name: "Pension", amount: "£642", tone: "ok" },
     ],
-    deadline: "RTI · 5 Sep",
+    deadline: "RTI · 19 Dec",
   },
   vat: {
     window: "vat / q3",
@@ -55,11 +55,11 @@ const PREVIEWS: Record<VisualKind, Preview> = {
     deadline: "VAT · 7 Aug",
   },
   ct600: {
-    window: "ct600 / fy25",
+    window: "ct600 / fy26",
     cadence: "per year",
     status: "Draft",
     tone: "idle",
-    primary: { label: "CT liability", value: "£12,400", meta: "FY2025 · 19% rate" },
+    primary: { label: "CT liability", value: "£12,400", meta: "FY2026 · 19% rate" },
     secondary: { label: "Taxable profit", value: "£62,000", delta: "+11.2%" },
     bars: [34, 41, 39, 50, 57, 54, 63, 60, 71, 78],
     rows: [
@@ -69,7 +69,7 @@ const PREVIEWS: Record<VisualKind, Preview> = {
     deadline: "CT600 · 1 Apr",
   },
   accounts: {
-    window: "accounts / fy25",
+    window: "accounts / fy26",
     cadence: "per year",
     status: "Signed",
     tone: "ok",
@@ -83,11 +83,11 @@ const PREVIEWS: Record<VisualKind, Preview> = {
     deadline: "Accounts · 12 Sep",
   },
   sa100: {
-    window: "sa100 / 2025",
+    window: "sa100 / 2026",
     cadence: "per return",
     status: "Filed",
     tone: "ok",
-    primary: { label: "Tax due", value: "£9,240", meta: "Personal return · 2024/25" },
+    primary: { label: "Tax due", value: "£9,240", meta: "Personal return · 2025/26" },
     secondary: { label: "Total income", value: "£60,600", delta: "+4.8%" },
     bars: [44, 47, 52, 50, 59, 56, 64, 61, 70, 74],
     rows: [

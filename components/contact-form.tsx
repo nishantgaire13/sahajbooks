@@ -75,7 +75,7 @@ function Rail() {
       <div className="enquiry__rail-note">
         <Icon name="clock" size={14} />
         <p>Reply within one working day</p>
-        <em>Mon–Fri · 9–5 GMT</em>
+        <em>Mon–Fri, 9am–5pm GMT</em>
       </div>
 
       <p className="enquiry__rail-secure">
