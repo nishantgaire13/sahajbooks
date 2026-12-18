@@ -1,18 +1,78 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 
 import { CtaBand } from "@/components/cta-band";
-import { PageHero, SidePanel } from "@/components/page-hero";
+import { JsonLd } from "@/components/json-ld";
+import { Icon } from "@/components/icons";
+import { Breadcrumbs } from "@/components/page-hero";
 import { PixelBand } from "@/components/pixel-band";
 import { ServiceVisual } from "@/components/service-visual";
-import { JsonLd } from "@/components/json-ld";
-import { CheckItem, SectionHead } from "@/components/ui";
+import { CheckItem } from "@/components/ui";
 import { process, serviceBySlug, services } from "@/lib/content";
 import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 type Params = { slug: string };
+
+/** Last phrase of each service name is marked, as on the home features. */
+const TITLES: Record<string, ReactNode> = {
+  "payroll-rti": (
+    <>
+      Payroll &amp; RTI <span className="mark">Filing</span>
+    </>
+  ),
+  "bookkeeping-vat": (
+    <>
+      Bookkeeping &amp; <span className="mark">VAT Returns</span>
+    </>
+  ),
+  "corporation-tax": (
+    <>
+      Corporation Tax <span className="mark">CT600</span>
+    </>
+  ),
+  "year-end-accounts": (
+    <>
+      Year-End <span className="mark">Statutory Accounts</span>
+    </>
+  ),
+  "self-assessment": (
+    <>
+      Self Assessment <span className="mark">SA100</span>
+    </>
+  ),
+  "cis-scheme": (
+    <>
+      CIS <span className="mark">Construction Scheme</span>
+    </>
+  ),
+  "management-accounts": (
+    <>
+      Quarterly <span className="mark">Management Accounts</span>
+    </>
+  ),
+};
+
+const DEFAULT_FACTS: ReadonlyArray<readonly [string, string]> = [
+  ["Turnaround", "48–72 hours"],
+  ["Filed with", "HMRC"],
+  ["Contract", "Month to month"],
+];
+
+const FACTS: Record<string, ReadonlyArray<readonly [string, string]>> = {
+  "year-end-accounts": [
+    ["Turnaround", "48–72 hours"],
+    ["Filed with", "Companies House + HMRC"],
+    ["Contract", "Month to month"],
+  ],
+  "management-accounts": [
+    ["Turnaround", "48–72 hours"],
+    ["Delivered", "Quarterly pack"],
+    ["Contract", "Month to month"],
+  ],
+};
 
 export function generateStaticParams(): Params[] {
   return services.map((service) => ({ slug: service.slug }));
@@ -73,6 +133,7 @@ export default async function ServicePage({
   const index = services.findIndex((entry) => entry.slug === service.slug);
   const previous = services[(index + services.length - 1) % services.length];
   const next = services[(index + 1) % services.length];
+  const facts = FACTS[service.slug] ?? DEFAULT_FACTS;
 
   return (
     <>
@@ -87,123 +148,158 @@ export default async function ServicePage({
         ].filter(Boolean)}
       />
 
-      <PageHero
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Services", href: "/services" },
-          { label: service.navLabel },
-        ]}
-        eyebrow={`${service.number} — ${service.category}`}
-        title={service.name}
-        body={service.tagline}
-        aside={
-          <SidePanel label="At a glance">
-            <p className="mono text-[9.5px] uppercase tracking-[0.08em] text-faint">
-              Fee
-            </p>
-            <p className="mt-1 flex items-baseline gap-1.5">
-              <span className="stat-num">
-                {service.price.amount ?? "On scope"}
-              </span>
-              {service.price.unit ? (
-                <span className="text-[12px] text-faint">
-                  {service.price.unit}
-                </span>
-              ) : null}
-            </p>
-            <p className="mt-2 text-[12px] leading-relaxed text-muted">
-              {service.price.note}
+      {/* ---- hero + fee brief --------------------------------------------- */}
+      <section className="svc-hero">
+        <div aria-hidden="true" className="svc-hero__wash" />
+
+        <div className="shell svc-hero__inner">
+          <div className="svc-hero__copy">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Services", href: "/services" },
+                { label: service.navLabel },
+              ]}
+            />
+
+            <p className="svc-hero__eyebrow">
+              <span className="svc-hero__num">{service.number}</span>
+              <span>{service.category}</span>
             </p>
 
-            <dl className="mt-5 space-y-2.5 border-t border-line pt-4 text-[12px]">
-              <div className="flex items-baseline justify-between gap-3">
-                <dt className="text-faint">Turnaround</dt>
-                <dd className="text-ink">48–72 hours</dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-3">
-                <dt className="text-faint">Filed with</dt>
-                <dd className="text-ink">
-                  {service.visual === "accounts"
-                    ? "Companies House + HMRC"
-                    : "HMRC"}
-                </dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-3">
-                <dt className="text-faint">Contract</dt>
-                <dd className="text-ink">Month to month</dd>
-              </div>
-            </dl>
+            <h1 className="h-page svc-hero__title">
+              {TITLES[service.slug] ?? service.name}
+            </h1>
 
-            <Link
-              href={`/contact?service=${service.slug}`}
-              className="btn btn--primary btn--sm mt-5 w-full"
-            >
-              Get a quote
-            </Link>
-            <Link
-              href="/pricing"
-              className="mt-3 block py-2 text-center text-[12px] text-muted underline decoration-line-2 underline-offset-4 transition-colors hover:text-ink"
-            >
-              See all pricing
-            </Link>
-          </SidePanel>
-        }
-      >
-        <p className="mt-6 max-w-[600px] text-[15px] leading-relaxed text-ink-2">
-          {service.intro}
-        </p>
+            <p className="svc-hero__tagline">{service.tagline}</p>
+            <p className="svc-hero__intro">{service.intro}</p>
 
-        <div className="btn-group btn-group--block mt-7">
-          <Link href="/contact" className="btn btn--primary">
-            Book a free 15-min call
-          </Link>
-          <Link href="/services" className="btn btn--outline">
-            All services
-          </Link>
-        </div>
-      </PageHero>
-
-      {/* ---- visual + scope ---------------------------------------------- */}
-      <section className="section">
-        <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-8">
-            <div className="feature__stage service-visual__stage">
-              <div className="feature__stage-inner">
-                <ServiceVisual kind={service.visual} />
-              </div>
+            <div className="svc-hero__actions">
+              <Link
+                href={`/contact?service=${service.slug}`}
+                className="btn btn--primary btn--lg"
+              >
+                Book a free 15-min call
+              </Link>
+              <Link href="/services" className="btn btn--outline btn--lg">
+                All services
+              </Link>
             </div>
-            <p className="mono mt-3 text-[10px] uppercase tracking-[0.1em] text-faint">
-              Illustrative client view · figures shown are examples
+
+            <p className="svc-hero__proof">
+              <span>ACCA qualified</span>
+              <span>Fixed fee agreed upfront</span>
+              <span>Reply within one working day</span>
             </p>
           </div>
 
-          <div className="lg:col-span-4">
-            <p className="eyebrow">Scope of work</p>
-            <h2 className="h3 mt-4">What we take care of.</h2>
-            <ul className="mt-6 space-y-3 border-t border-line pt-6">
-              {service.scope.map((item) => (
-                <CheckItem key={item}>{item}</CheckItem>
-              ))}
-            </ul>
+          <aside
+            className="svc-brief"
+            aria-label={`${service.name} fee summary`}
+          >
+            <div className="svc-brief__head">
+              <span className="svc-brief__label">Fixed fee</span>
+              <span className="svc-brief__cat">{service.category}</span>
+            </div>
 
-            <div className="mt-8 border border-line bg-paper-2 p-5">
-              <p className="mono text-[10px] uppercase tracking-[0.1em] text-faint">
-                Who this is for
+            <p className="svc-brief__price">
+              {service.price.amount ? (
+                <>
+                  <span className="svc-brief__amount">
+                    {service.price.amount}
+                  </span>
+                  {service.price.unit ? (
+                    <span className="svc-brief__unit">
+                      {service.price.unit}
+                    </span>
+                  ) : null}
+                </>
+              ) : (
+                <span className="svc-brief__amount svc-brief__amount--quote">
+                  Quoted on scope
+                </span>
+              )}
+            </p>
+
+            <p className="svc-brief__note">{service.price.note}</p>
+
+            <dl className="svc-brief__facts">
+              {facts.map(([label, value]) => (
+                <div key={label} className="svc-brief__fact">
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="svc-brief__actions">
+              <Link
+                href={`/contact?service=${service.slug}`}
+                className="btn btn--primary svc-brief__cta"
+              >
+                Get a quote
+              </Link>
+              <Link href="/pricing" className="svc-brief__link">
+                See all pricing
+                <Icon name="arrow" size={12} />
+              </Link>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      {/* ---- record + scope ----------------------------------------------- */}
+      <section className="section svc-overview" aria-labelledby="scope-heading">
+        <div className="shell">
+          <div className="svc-overview__head">
+            <div>
+              <p className="eyebrow">Scope of work</p>
+              <h2 id="scope-heading" className="h2 svc-overview__title">
+                Everything included,{" "}
+                <span className="mark">in writing.</span>
+              </h2>
+            </div>
+            <p className="svc-overview__lead">
+              An example of the record we keep, and the work the fixed fee
+              covers. Scope and price are agreed before anything starts.
+            </p>
+          </div>
+
+          <div className="svc-overview__grid">
+            <div className="svc-overview__visual">
+              <div className="svc-stage">
+                <div className="svc-stage__inner">
+                  <ServiceVisual kind={service.visual} />
+                </div>
+              </div>
+              <p className="svc-overview__caption">
+                Illustrative client view. Figures shown are examples.
               </p>
-              <ul className="mt-3 space-y-2">
-                {service.audience.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2.5 text-[13px] leading-relaxed text-ink-2"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="mt-[7px] inline-block h-1 w-1 shrink-0 bg-brand"
-                    />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+            </div>
+
+            <div className="svc-overview__side">
+              <div className="svc-scope">
+                <div className="svc-scope__head">
+                  <p className="svc-side__label">What we take care of</p>
+                  <span className="svc-scope__count">
+                    {String(service.scope.length).padStart(2, "0")} included
+                  </span>
+                </div>
+                <ul className="svc-scope__list">
+                  {service.scope.map((item) => (
+                    <CheckItem key={item}>{item}</CheckItem>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="svc-audience">
+                <p className="svc-side__label">Who this is for</p>
+                <ul className="svc-audience__list">
+                  {service.audience.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </div>
@@ -214,41 +310,38 @@ export default async function ServicePage({
         <PixelBand rows={4} cols={160} className="text-dark" />
       </div>
 
-      <section className="bg-dark text-on-dark">
+      <section className="svc-flow" aria-labelledby="flow-heading">
         <div className="shell section">
-          <SectionHead
-            eyebrow="How it runs"
-            tone="dark"
-            title={
-              <>
-                From your first upload to{" "}
+          <div className="svc-flow__head">
+            <div>
+              <p className="eyebrow eyebrow--on-dark">How it runs</p>
+              <h2 id="flow-heading" className="h2 svc-flow__title">
+                From first upload to{" "}
                 <span className="mark">filed with HMRC.</span>
-              </>
-            }
-            body="The same four steps run behind every service, so no deadline depends on memory."
-          />
+              </h2>
+            </div>
+            <p className="svc-flow__lead">
+              The same four steps run behind every service, so no deadline
+              depends on memory.
+            </p>
+          </div>
 
-          <ol className="mt-10 grid gap-px border border-dark-line bg-dark-line sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="svc-flow__steps">
             {process.map((step) => (
-              <li key={step.step} className="bg-dark-2 p-6">
-                <span className="mono text-[10px] text-on-dark-muted">
-                  {step.step}
-                </span>
-                <h3 className="mt-4 text-[15px] font-medium leading-snug tracking-[-0.015em] text-on-dark">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-on-dark-muted">
-                  {step.body}
-                </p>
+              <li key={step.step} className="svc-flow__step">
+                <span className="svc-flow__dot" aria-hidden="true" />
+                <span className="svc-flow__num">{step.step}</span>
+                <h3 className="svc-flow__step-title">{step.title}</h3>
+                <p className="svc-flow__step-body">{step.body}</p>
               </li>
             ))}
           </ol>
 
-          <div className="mt-10 flex flex-col gap-3 border-t border-dark-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[13px] text-on-dark-muted">
+          <div className="svc-flow__foot">
+            <p>
               Questions about scope, software or handover from another firm?
             </p>
-            <Link href="/contact" className="btn btn--on-dark btn--sm w-fit">
+            <Link href="/contact" className="btn btn--on-dark btn--sm">
               Ask an accountant
             </Link>
           </div>
@@ -259,75 +352,75 @@ export default async function ServicePage({
         <PixelBand rows={4} cols={160} flip className="text-dark" />
       </div>
 
-      {/* ---- related ------------------------------------------------------ */}
-      <section className="section">
+      {/* ---- related + pager ---------------------------------------------- */}
+      <section className="section svc-more" aria-labelledby="more-heading">
         <div className="shell">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="svc-more__head">
             <div>
               <p className="eyebrow">Often taken together</p>
-              <h2 className="h3 mt-4">Pairs well with these.</h2>
+              <h2 id="more-heading" className="h2 mt-4">
+                Pairs well with these.
+              </h2>
             </div>
             <Link href="/services" className="link-arrow shrink-0">
               All seven services
             </Link>
           </div>
 
-          <div className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-3">
+          <div className="svc-related">
             {related.map((entry) => (
               <Link
                 key={entry.slug}
                 href={`/services/${entry.slug}`}
-                className="group flex flex-col justify-between gap-8 bg-paper p-5 transition-colors hover:bg-paper-2 lg:p-6"
+                className="svc-related__card"
               >
-                <div>
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="mono text-[10px] text-faint">
-                      {entry.number}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="text-[13px] text-faint transition-transform group-hover:translate-x-0.5"
-                    >
-                      ›
-                    </span>
-                  </div>
-                  <h3 className="mt-3 text-[15px] font-medium leading-snug tracking-[-0.015em]">
-                    {entry.name}
-                  </h3>
-                  <p className="mt-2 text-[13px] leading-relaxed text-muted">
-                    {entry.summary}
-                  </p>
+                <div className="svc-related__top">
+                  <span className="svc-related__num">{entry.number}</span>
+                  <span className="svc-related__cat">{entry.category}</span>
+                  <span className="svc-related__arrow" aria-hidden="true">
+                    <Icon name="arrow" size={13} />
+                  </span>
                 </div>
-                <p className="mono text-[10px] uppercase tracking-[0.08em] text-faint">
-                  {entry.price.amount
-                    ? `From ${entry.price.amount} ${entry.price.unit ?? ""}`
-                    : "Fixed fee"}
-                </p>
+                <h3 className="svc-related__name">{entry.name}</h3>
+                <p className="svc-related__body">{entry.summary}</p>
+                <div className="svc-related__foot">
+                  <span className="svc-related__price">
+                    {entry.price.amount
+                      ? `From ${entry.price.amount}`
+                      : "Fixed fee"}
+                    <em>{entry.price.unit ?? "quoted on scope"}</em>
+                  </span>
+                  <span className="svc-related__link">View service</span>
+                </div>
               </Link>
             ))}
           </div>
 
-          <nav
-            aria-label="Service pagination"
-            className="mt-8 flex items-center justify-between gap-4 border-t border-line pt-5"
-          >
+          <nav aria-label="Service pagination" className="svc-pager">
             <Link
               href={`/services/${previous.slug}`}
-              className="group flex items-center gap-2 py-2 text-[13px] text-muted transition-colors hover:text-ink"
+              className="svc-pager__link svc-pager__link--prev"
             >
-              <span aria-hidden="true" className="text-faint">
-                ‹
+              <span className="svc-pager__dir">
+                <Icon name="arrow" size={12} />
+                Previous
               </span>
-              {previous.navLabel}
+              <span className="svc-pager__name">{previous.navLabel}</span>
             </Link>
+
+            <Link href="/services" className="svc-pager__all">
+              All services
+            </Link>
+
             <Link
               href={`/services/${next.slug}`}
-              className="group flex items-center gap-2 py-2 text-[13px] text-muted transition-colors hover:text-ink"
+              className="svc-pager__link svc-pager__link--next"
             >
-              {next.navLabel}
-              <span aria-hidden="true" className="text-faint">
-                ›
+              <span className="svc-pager__dir">
+                Next
+                <Icon name="arrow" size={12} />
               </span>
+              <span className="svc-pager__name">{next.navLabel}</span>
             </Link>
           </nav>
         </div>
@@ -337,7 +430,7 @@ export default async function ServicePage({
         eyebrow="Ready when you are"
         title={
           <>
-            {service.navLabel} —{" "}
+            {service.navLabel},{" "}
             <span className="whitespace-nowrap">quoted and filed.</span>
           </>
         }

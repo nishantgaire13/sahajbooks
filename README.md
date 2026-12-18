@@ -36,7 +36,7 @@ Copy `.env.example` to `.env.local`.
 | --- | --- |
 | `/` | Homepage: hero console, services, compliance vault, cover grid, bundle band, testimonials, process. |
 | `/services` | Centred hero, seven-service editorial index with a live workspace preview, buying options. |
-| `/services/[slug]` | Seven detail pages (`payroll-rti`, `bookkeeping-vat`, `corporation-tax`, `year-end-accounts`, `self-assessment`, `cis-scheme`, `management-accounts`). |
+| `/services/[slug]` | Seven detail pages (`payroll-rti`, `bookkeeping-vat`, `corporation-tax`, `year-end-accounts`, `self-assessment`, `cis-scheme`, `management-accounts`) with a fee brief, filing record, included scope, four-step flow, related services and a pager. |
 | `/pricing` | Three bundle plans with monthly/annual billing, individual fees and the MTD check folded away, FAQ. |
 | `/about` | Hero illustration, stats strip, "The work", four-step "How we work", closing call to action. |
 | `/contact` | Hero keyboard illustration, contact channels and the enquiry form (server action), styled as a filing window. |
@@ -100,9 +100,10 @@ anchors (`#how-we-work` on About, `#mtd` on Pricing) still glide.
   genuine heavy grotesque: the SahajBooks lockup and the partner names in the
   stack strip. Headings keep Alliance.
 - `Poppins` `400/500/600/700` via `next/font/google` (`--font-dash`) is scoped
-  to the service dashboard mockups in `.dash`. It is the only place on the site
-  that uses it — the product screenshot deliberately reads as a different
-  artefact from the marketing type.
+  to the product and form mockups: the homepage hero console (`.hc`), the
+  enquiry window on Contact (`.enquiry`) and the `.svc-preview` workspace
+  preview on the services index. The vignettes read as app artefacts rather
+  than marketing type; headings and the filing record stay in Alliance.
 - `Geist Sans`/`Geist Mono` npm packages are no longer loaded by the layout.
 - Tokens live in `@theme` at the top of `app/globals.css`. Change `--color-mark`
   and `--color-brand` to re-tune the whole site.
@@ -236,10 +237,11 @@ annual-accounts rows from one component:
   closes on a deliberate editorial mark in both themes.
 - `.feature__stage` is a dark green, gritted mat: a diagonal gradient wash, a
   blueprint grid masked with a radial fade (`.feature__stage::after`) and a 24%
-  `grain-layer--panel`. The `ServiceVisual` sits on it edge to edge — no dither
-  tile, no floating window, no facts strip.
-- The same stage is reused on `/services/[slug]`, so the two page types share
-  one silhouette.
+  `grain-layer--panel`. The shared `ServiceVisual` (a `ServiceRecord` card)
+  sits in `.feature__stage-inner`, capped at 660px and centred from 1024px, so
+  it fills the stage without stretching on wide screens.
+- Service detail pages use their own `.svc-stage` bloom behind the same
+  `ServiceVisual`, rather than reusing the dark feature mat.
 
 ### Hero console
 
@@ -297,10 +299,9 @@ customer wall keeps its upward drift in a single column, and the logo marquee
 fits four marks in view and runs in 14s.
 
 Dashboard density follows the container, not the viewport. Under 700px the hero
-console hides the spend/activity pair and shortens its chart; the service
-dashboards always show just the balance, KPIs and cashflow chart, dropping the
-quick-action row, recent-transactions table and side column. The same
-`@container` rules therefore compact the dashboards on service pages too.
+console hides the spend/activity pair and shortens its chart. Service visuals
+are no longer app dashboards: the filing record handles its own layout through
+container queries, described under **Filing record** below.
 
 ### Home page composition
 
@@ -342,8 +343,10 @@ hands the page to `components/service-tiles.tsx`, a small client component.
   header. Hovering or focusing a row swaps the preview to that service's
   workspace: a chrome bar with path and status chip, primary and secondary
   metric, a ten-bar trend and two ledger rows, closing on the next deadline.
-  The inner panel fades up when it changes; reduced motion removes the fade.
-  Below 1024px the preview is hidden and the list carries the section alone.
+  The example figures track the same December 2026 cycle the filing records
+  use. The inner panel fades up when it changes; reduced motion removes the
+  fade. Below 1024px the preview is hidden and the list carries the section
+  alone.
 - The list closes on an eighth, green-tinted row for bespoke work, which links
   to `/contact` and quotes on scope.
 - Below the index, “How to buy” is a centred `SectionHead` over a hairline
@@ -428,38 +431,71 @@ stay untouched.
   `hc-cursor-mobile`, aimed at the stacked dashboard rather than the desktop
   rail. Homepage blocks marked `.home-mobile-hide` (bookkeeping, compliance,
   payroll and the “Also covered” stack) are removed below 768px.
+- The filing record and service detail pages have their own phone rules.
+  The record card is driven by container queries rather than viewport width so
+  it scales inside both the home feature stage and the service page column.
+  On service pages the hero CTA pair and the brief CTA go full width at 44px,
+  the record sits above the scope list, the four-step flow turns into a single
+  vertical rail, related services stack as full-width cards, and the
+  previous/next pager keeps two columns inside a 320px shell.
 
 
-### Service dashboard
+### Filing record
 
-Every service renders the same product screenshot — `components/
-service-dashboard.tsx` — with its own caption and figures. Only the content
-changes, so the seven visuals match one another exactly.
+Every service visual — on the homepage feature blocks and on each service
+detail page — is one **filing record** card: `components/service-record.tsx`
+(`ServiceRecord`, class prefix `.frec`), exposed through
+`components/service-visual.tsx`. The old workspace-dashboard component
+(`service-dashboard.tsx`) and its `.dash` stylesheet are gone, so there is one
+consistent artefact instead of seven miniature apps.
 
-- The reference is a modern finance app: a pale mint rail with a lime active
-  pill, a top bar with search, help, alerts and an avatar, a dark balance card,
-  three KPI cards, four quick actions, a paired income/expense bar chart, a
-  transactions table, a donut statistic and an activity feed.
-- `SahajBooks` branding replaces the original wordmark, with the mark from
-  `public/sahajbooks-logo.svg`. Content is rewritten for payroll, bookkeeping,
-  VAT, CT600, year-end, SA100, CIS and management accounts.
-- The account chip reads **Nishant Gaire / NG** in every dashboard, matching the
-  hero console. Other staff names are illustrative and distinct from the owner.
-- The mockup is set in **Poppins** (`--font-dash`, 400–700), deliberately not
-  Alliance: a real app screenshot should not share the marketing typeface. It is
-  the only place on the site that uses it.
-- It keeps a fixed light palette in both themes (`--dash-*` tokens) because it
-  depicts a product, not a themed surface.
-- `.dash` is a `container-type: inline-size` container. At 720px the aside drops
-  under the main column and splits into two; at 560px the rail becomes an
-  icon-only 46px strip and the balance card goes full width with its facts at
-  the right edge; at 420px the KPIs fold to 2×2 with the third as a wide strip,
-  the dates column is dropped and the aside becomes one column. This keeps the
-  mockup intact from 320px to the 810px stage on desktop.
-- The whole screenshot is a single `role="img"` with an `aria-label` summarising
-  its figures; the service pages also caption it “figures shown are examples”.
-- The donut normalises its slice percentages, so a dataset that does not add up
-  to exactly 100 still closes the ring.
+- Structure: a chrome bar (brand tile, record path such as `vat / q3 2026`,
+  status chip `Filed` or `In review`), a headline figure with kicker and note,
+  a side stat with an up or warning tone, a bar plot with the latest period in
+  brand green, three ledger rows, and a dark green footer strip carrying the
+  next deadline (amber when urgent).
+- Each of the seven `VisualKind` datasets is arithmetically coherent and
+  aligned to the December 2026 example cycle: payroll £13,479.00 net on
+  £18,400 gross, VAT £8,660.00 net for Q3 filed 6 Nov 2026, CT £12,680.00 on
+  £62,000 taxable profit, accounts turnover £284,000 with £48,200 net profit,
+  SA100 £9,240.00 due 31 Jan 2027, CIS £4,840.00 on £24,200 gross with 11 of
+  12 subcontractors verified, and management net profit £48,200.00 on
+  £148,400 revenue.
+- The card keeps a fixed light palette in both themes because it depicts a
+  document, not a themed surface. It is a `container-type: inline-size` query
+  container: at 520px and below the side stat drops under the main figure and
+  the plot tightens; at 345px and below labels and the value step down again,
+  so the same card reads clearly from a 280px phone column to a 700px desktop
+  column. Bars rise on a CSS keyframe and the footer dot pings; both are
+  gated behind `prefers-reduced-motion: no-preference`.
+- The whole card is one `role="img"` with a detailed `aria-label`; its inner
+  text is `aria-hidden`, so assistive tech hears the summary once.
+
+### Service detail pages
+
+`app/services/[slug]/page.tsx` is a bespoke layout rather than the generic
+inner-page hero:
+
+- `.svc-hero` pairs the service title (with the last phrase in `.mark`), the
+  tagline, intro, two equal CTAs and a three-item proof line against a fixed
+  fee `.svc-brief` card. The card has an offset colour plate
+  (`box-shadow: 10px 10px 0 0`) that swaps from brand green to lime in dark
+  mode, the price and unit, the pricing note, three facts per service and a
+  quote CTA plus a pricing link. A masked blueprint grid and soft radial washes
+  sit behind the hero.
+- `.svc-overview` sets the filing record on a `.svc-stage` bloom beside the
+  “what we take care of” checklist, an included count and a “who this is for”
+  panel. The record is captioned as illustrative.
+- `.svc-flow` is a dark section between two `PixelBand` rows, with the four
+  `process` steps on a hairline timeline (four columns on desktop, a vertical
+  rail on phones) and a closing link to Contact.
+- `.svc-more` shows three related services as hairline cards and a pager with
+  previous, all services and next. The page closes on `CtaBand` titled
+  “{service}, quoted and filed.”
+- Below 960px the hero stacks and the brief caps at 520px; below 768px buttons
+  go full width, the pager becomes two side-by-side link columns with the
+  all-services pill centred beneath, and the timeline turns vertical. A 359px
+  breakpoint trims the tightest type and padding for 320px phones.
 
 ### Theme
 
@@ -526,6 +562,6 @@ label on hover (`components/glitch-buttons.tsx`), and a fine grain overlay.
 
 ## Content
 
-All copy and pricing lives in `lib/content.ts` and `lib/site.ts`. Figures on the
-service dashboards are illustrative examples, labelled as such on the service
-pages.
+All copy and pricing lives in `lib/content.ts` and `lib/site.ts`. Figures in
+the filing records and the services-index preview are illustrative examples,
+labelled as such on the service pages.
